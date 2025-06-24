@@ -1,5 +1,5 @@
-import Header from "./components/header";
-import Keyboard from "./components/keyboard";
+import Header from "@/components/header";
+import Keyboard from "@/components/keyboard";
 
 const App = () => {
   return (
