@@ -5,7 +5,7 @@ import { fileURLToPath, URL } from "node:url";
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: "/khizhoovkah/",
+  base: "/souwa/",
   plugins: [tailwindcss(), react()],
   resolve: {
     alias: {
