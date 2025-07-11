@@ -1,4 +1,6 @@
 import { cn } from "@/utils/tailwind";
+import KeyCap from "../KeyCap";
+import useKeyboardListener from "../../hooks/useKeyboardListener";
 
 const keyLines = [
   ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
@@ -8,6 +10,8 @@ const keyLines = [
 ];
 
 const Keyboard = () => {
+  useKeyboardListener();
+
   return (
     <aside
       className={cn(
@@ -17,9 +21,7 @@ const Keyboard = () => {
       {keyLines.map((line) => (
         <div key={line[0]} className="flex justify-center gap-1">
           {line.map((key) => (
-            <button className="py-1 px-3 border rounded-md uppercase">
-              {key}
-            </button>
+            <KeyCap key={key} character={key} />
           ))}
         </div>
       ))}
