@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
+import useGameStore from "@/features/game/stores/gameStore";
 
 type KeyboardStoreState = {
   typed: string;
@@ -20,6 +21,8 @@ export const useKeyboardStore = create<KeyboardStoreState>()(
 );
 
 export const type = (keyCap: string) => {
+  const wordLength = useGameStore.getState().size.columns;
+
   useKeyboardStore.setState((state) => {
     if (keyCap === "enter") {
       return {
@@ -32,6 +35,10 @@ export const type = (keyCap: string) => {
         typed: state.typed.slice(0, -1),
         last: keyCap,
       };
+    }
+
+    if (state.typed.length >= wordLength) {
+      return {};
     }
 
     return {

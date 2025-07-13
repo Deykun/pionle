@@ -1,8 +1,10 @@
 const Header = () => {
   return (
-    <header className="flex justify-between border border-t-0 px-3 py-1 rounded-b-lg">
+    <header className="flex justify-between border border-t-0 border-outline px-3 py-1 rounded-b-lg">
       <button>🛟</button>
-      <button className="text-[24px] font-[600] uppercase tracking-wider">SOUWA</button>
+      <button className="text-[28px] font-[800] uppercase tracking-wider">
+        VERTICLE
+      </button>
       <button>🛠️</button>
     </header>
   );
