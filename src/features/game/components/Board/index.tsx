@@ -1,7 +1,6 @@
-import useGameStore from "../../stores/gameStore";
+import { createArray } from "@/utils/array";
+import useGameStore from "@/features/game/stores/gameStore";
 import BoardCell from "../BoardCell";
-
-const createArray = (length: number) => new Array(length).fill(undefined);
 
 const Board = () => {
   const size = useGameStore((store) => store.size);
