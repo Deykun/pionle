@@ -1,12 +1,57 @@
 /* TODO: move font to the app */
-@import url("https://fonts.googleapis.com/css2?family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&display=swap");
 
 @import "tailwindcss";
 
 body {
-  font-family: "Sour Gummy", sans-serif;
+  font-family: "Baloo 2", sans-serif;
   font-optical-sizing: auto;
   font-weight: <weight>;
   font-style: normal;
-  font-variation-settings: "wdth" 100;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+@theme {
+  --color-text: #222;
+  --color-background: rgba(252, 252, 252, 1);
+  --color-green: #4fb061;
+  --color-outline: #e6e3e3;
+  /* --text: #222;
+  --text-alt: #8c8c8c;
+  --text-extreme: black;
+  --text-weaker: rgba(34, 34, 34, 0.5);
+  --background: rgba(252, 252, 252, 1);
+  --background-transparent: rgba(252, 252, 252, 0.5);
+  --border: #cacaca;
+  --toast-text: white;
+  --toast-bacground: rgba(0, 0, 0, 1);
+  --flag-shadow: rgba(0, 0, 0, 0.2);
+  --blue: #26c;
+  --blue-stronger: #275fb3;
+  --blue-weaker: #7392c1;
+  --blue-contrast: white;
+  --blue-on-background: #26c;
+  --green: #4fb061;
+  --green-stronger: #1c732d;
+  --green-contrast: white;
+  --green-stronger-contrast: rgba(252, 252, 252, 1);
+  --green-on-background: #1c732d;
+  --orange: #e8b838;
+  --orange-stronger: #a47e18;
+  --orange-contrast: white;
+  --red: #800101;
+  --red-weaker: #da8383;
+  --red-contrast: white;
+  --red-on-background: #800101;
+  --untyped: #eee;
+  --untyped-contrast: #1e1e1e;
+  --typed: black;
+  --typed-contrast: white;
+  --incorrect: #d4d4d4;
+  --incorrect-contrast: white;
+  --incorrect-red: #f7b5b5;
+  --incorrect-red-contrast: #d20707;
+  --incorrect-on-green: black;
+  --stroke-contrast: #6c6c6c; */
 }
