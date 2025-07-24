@@ -32,7 +32,7 @@ export const BoardCell = ({ row, column }: Props) => {
       return "position";
     }
 
-    return "regular";
+    return typed ? "regular" : "empty";
   }, [guessedValue, typed, wrongPositions]);
 
   const character = guessedValue || typed;
@@ -46,9 +46,12 @@ export const BoardCell = ({ row, column }: Props) => {
         "relative",
         {
           "bg-green text-white": type === "guessed",
-          "border-1 text-yellow-600 border-yellow-300": type === "position",
-          "bg-transparent border-1 text-black border-outline":
-            type === "regular",
+          "border-1 text-yellow-600 border-yellow-300 leading-9":
+            type === "position",
+          "bg-transparent border-1 text-black border-outline": [
+            "regular",
+            "empty",
+          ].includes(type),
         }
       )}
     >
@@ -65,10 +68,26 @@ export const BoardCell = ({ row, column }: Props) => {
         <span
           className={cn(
             "absolute bottom-0.25 right-0.25",
-            "text-[9px] font-medium text-yellow-800 leading-none"
+            "font-medium text-yellow-700 leading-none"
           )}
         >
-          {wrongPositions.join(" ")}
+          {wrongPositions.map((wrong) => (
+            <span
+              key={wrong}
+              className={cn(
+                "leading-none text-[9px] scale-20",
+                "duration-100 ease-in-out",
+                {
+                  "scale-100":
+                    type === "empty" ||
+                    (type !== "regular" && character === wrong),
+                  "text-red-700": character === wrong,
+                }
+              )}
+            >
+              {wrong}{" "}
+            </span>
+          ))}
         </span>
       )}
     </span>

@@ -1,15 +1,11 @@
 import { cn } from "@/utils/tailwind";
 import KeyCap from "../KeyCap";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
-
-const keyLines = [
-  ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
-  ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
-  ["backspace", "z", "x", "c", "v", "b", "n", "m", "enter"],
-  ["ą", "ć", "ę", "ł", "ń", "ó", "ś", "ź", "ż"],
-];
+import useKeyboardStore from "../../stores/keyboardStore";
 
 const Keyboard = () => {
+  const keyLines = useKeyboardStore((state) => state.keyboard.keyLines);
+
   useKeyboardListener();
 
   return (

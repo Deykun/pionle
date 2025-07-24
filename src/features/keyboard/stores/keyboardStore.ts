@@ -1,11 +1,14 @@
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 import useGameStore from "@/features/game/stores/gameStore";
+import type { Keyboard } from "@/config/types";
+import { configByLang } from "@/config";
 
 type KeyboardStoreState = {
   typed: string;
   last: string;
   active: string;
+  keyboard: Keyboard;
 };
 
 export const useKeyboardStore = create<KeyboardStoreState>()(
@@ -15,6 +18,7 @@ export const useKeyboardStore = create<KeyboardStoreState>()(
         typed: "",
         last: "",
         active: "",
+        keyboard: configByLang["pl"].keyboards[0],
       } satisfies KeyboardStoreState),
     { name: "keyboardStore" }
   )
