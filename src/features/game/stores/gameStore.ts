@@ -58,6 +58,9 @@ const getFakeBoard = (rows: number, columns: number) => {
       wrongPositions: [
         getRandomLetter("p s      e n     ż d     r    c s            "),
         getRandomLetter("p s      e n     ż d     r    c s            "),
+        getRandomLetter("l            "),
+        getRandomLetter("p            "),
+        getRandomLetter("e            "),
       ].filter(Boolean),
     };
     return stack;
@@ -77,9 +80,9 @@ export const useGameStore = create<GameStoreState>()(
   devtools(
     () =>
       ({
-        ...getEmptyStateForGrid(5, 6),
-        board: getFakeBoard(5, 6),
-        solution: getFakeSolution(5, 6),
+        ...getEmptyStateForGrid(4, 7),
+        board: getFakeBoard(4, 7),
+        solution: getFakeSolution(4, 7),
       } satisfies GameStoreState),
     { name: "gameStore" }
   )
