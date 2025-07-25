@@ -5,8 +5,8 @@ import { findBoards } from "./utils/finder";
 const lang = "pl";
 
 const size = {
-  rows: 5,
-  columns: 4,
+  rows: 4,
+  columns: 3,
 };
 
 const { boardsByType, meta } = findBoards({
