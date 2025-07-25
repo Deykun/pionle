@@ -4,15 +4,15 @@ import { findBoards } from "./utils/finder";
 
 const lang = "pl";
 
-const validBoards = findBoards({
-  size: {
-    rows: 4,
-    columns: 4,
-  },
+const size = {
+  rows: 4,
+  columns: 4,
+};
+
+const { boardsByType, meta } = findBoards({
+  size,
   words: popularWords,
 });
-
-console.log(validBoards);
 
 if (!existsSync(`./public/dictionaries/${lang}/solutions`)) {
   mkdirSync(`./public/dictionaries/${lang}/solutions`, {
@@ -20,7 +20,28 @@ if (!existsSync(`./public/dictionaries/${lang}/solutions`)) {
   });
 }
 
+if (boardsByType.allWordsUnique.length > 0) {
+  writeFileSync(
+    `./public/dictionaries/${lang}/solutions/solution-${size.rows}x${size.columns}-uniq.json`,
+    JSON.stringify(boardsByType.allWordsUnique)
+  );
+}
+
+if (boardsByType.allWordsMirrored.length > 0) {
+  writeFileSync(
+    `./public/dictionaries/${lang}/solutions/solution-${size.rows}x${size.columns}-mirrored.json`,
+    JSON.stringify(boardsByType.allWordsMirrored)
+  );
+}
+
+if (boardsByType.someWordsDuplicated.length > 0) {
+  writeFileSync(
+    `./public/dictionaries/${lang}/solutions/solution-${size.rows}x${size.columns}-duplicated.json`,
+    JSON.stringify(boardsByType.someWordsDuplicated)
+  );
+}
+
 writeFileSync(
-  `./public/dictionaries/${lang}/solutions/solution.json`,
-  JSON.stringify(validBoards)
+  `./public/dictionaries/${lang}/solutions/solution-${size.rows}x${size.columns}-meta.json`,
+  JSON.stringify(meta)
 );
