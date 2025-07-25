@@ -56,3 +56,16 @@ export const buildSpellingChecker = (params: {
     );
   });
 };
+
+export const buildPopular = (params: { lang: Lang; words: string[] }) => {
+  if (!existsSync(`./public/dictionaries/${params.lang}/popular`)) {
+    mkdirSync(`./public/dictionaries/${params.lang}/popular`, {
+      recursive: true,
+    });
+  }
+
+  writeFileSync(
+    `./public/dictionaries/${params.lang}/popular/index.json`,
+    JSON.stringify(params.words)
+  );
+};
