@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
-import useGameStore from "@/features/game/stores/gameStore";
+import useGameStore, { submitWord } from "@/features/game/stores/gameStore";
 import type { Keyboard } from "@/config/types";
 import { configByLang } from "@/config";
 
@@ -25,7 +25,16 @@ export const useKeyboardStore = create<KeyboardStoreState>()(
 );
 
 export const type = (keyCap: string) => {
-  const wordLength = useGameStore.getState().size.columns;
+  const {
+    size: { columns: wordLength },
+  } = useGameStore.getState();
+
+  if (keyCap === "enter") {
+    const { typed } = useKeyboardStore.getState();
+    submitWord(typed);
+
+    return;
+  }
 
   useKeyboardStore.setState((state) => {
     if (keyCap === "enter") {
@@ -42,6 +51,13 @@ export const type = (keyCap: string) => {
     }
 
     if (state.typed.length >= wordLength) {
+      return {};
+    }
+
+    const isKeySupported = state.keyboard.keyLines
+      .flatMap((key) => key)
+      .includes(keyCap);
+    if (!isKeySupported) {
       return {};
     }
 
