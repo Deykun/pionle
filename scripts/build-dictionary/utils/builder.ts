@@ -64,8 +64,17 @@ export const buildPopular = (params: { lang: Lang; words: string[] }) => {
     });
   }
 
+  console.log("");
+  console.log("Saving words by popularity");
+
   writeFileSync(
     `./public/dictionaries/${params.lang}/popular/index.json`,
     JSON.stringify(params.words)
+  );
+
+  console.log(
+    ` - ${chalk.green(
+      `${formatLargeNumber(params.words.length)}`
+    )} words with - ${chalk.underline("popular/index.json")} saved`
   );
 };
