@@ -1,0 +1,16 @@
+{
+  "size": { "rows": 4, "columns": 3 },
+  "words": { "passed": 34482, "usedForRows": 549, "usedForColumns": 1743 },
+  "boards": {
+    "all": 24653,
+    "allWordsUnique": 24447,
+    "allWordsMirrored": 1,
+    "someWordsDuplicated": 205
+  },
+  "durationInSeconds": 101,
+  "timePerRow": [
+    { "row": 2, "durationInSeconds": 0, "boards": 25576 },
+    { "row": 3, "durationInSeconds": 19, "boards": 103026 },
+    { "row": 4, "durationInSeconds": 80, "boards": 24653 }
+  ]
+}

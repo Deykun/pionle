@@ -6,7 +6,7 @@ const lang = "pl";
 
 const size = {
   rows: 4,
-  columns: 4,
+  columns: 3,
 };
 
 const { boardsByType, meta } = findBoards({
