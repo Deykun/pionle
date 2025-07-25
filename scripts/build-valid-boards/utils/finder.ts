@@ -38,7 +38,9 @@ const getHasWordsStartingWith = (
     word.startsWith(prefix)
   );
 
-  hasWordStartingWithCache[prefix] = hasWordStartingWith;
+  if (hasWordStartingWith === false) {
+    hasWordStartingWithCache[prefix] = hasWordStartingWith;
+  }
 
   return hasWordStartingWith;
 };
@@ -46,7 +48,12 @@ const getHasWordsStartingWith = (
 const getIsVerticalPartValid = (params: {
   board: FinderBoard;
   verticalWords: string[];
+  shouldValidateHorizontal?: boolean;
 }) => {
+  const horizontalWords = params.shouldValidateHorizontal
+    ? params.board.map((row) => row.join("")).filter(Boolean)
+    : [];
+
   for (let column = 0; column < params.board[0].length; column++) {
     const wordCreatedVertically = params.board
       .map((row) => row[column])
@@ -60,6 +67,19 @@ const getIsVerticalPartValid = (params: {
 
     if (!hasWordStartingWith) {
       return false;
+    }
+
+    if (params.shouldValidateHorizontal) {
+      const hasVerticalWordAndIsNotDuplicateOfHorizontal =
+        params.verticalWords.some(
+          (word) =>
+            word.startsWith(wordCreatedVertically) &&
+            !horizontalWords.includes(word)
+        );
+
+      if (!hasVerticalWordAndIsNotDuplicateOfHorizontal) {
+        return false;
+      }
     }
   }
 
@@ -103,27 +123,42 @@ export const findBoards = ({ size, words }: FindBoardParams): FinderBoard[] => {
 
   const emptyBoard = createEmptyBoard(size);
 
-  // let validPartialBoards: FinderBoard[] = horizontalWords.map((word) =>
-  //   getBoardWithWordInRow({ board: emptyBoard, word, row: 0 })
-  // );
+  let validPartialBoards: FinderBoard[] = horizontalWords.map((word) =>
+    getBoardWithWordInRow({ board: emptyBoard, word, row: 0 })
+  );
 
-  let validPartialBoards: FinderBoard[] = [
-    // getBoardWithWordInRow({ board: emptyBoard, word: "hej", row: 0 }),
-    getBoardWithWordInRow({ board: emptyBoard, word: "konik", row: 0 }),
-  ];
+  // let validPartialBoards: FinderBoard[] = [
+  // getBoardWithWordInRow({ board: emptyBoard, word: "hej", row: 0 }),
+  // getBoardWithWordInRow({ board: emptyBoard, word: "konik", row: 0 }),
+  // ];
 
   let newValidPartialBoards: FinderBoard[] = [];
   for (let row = 1; row < size.rows; row++) {
-    newValidPartialBoards = validPartialBoards.flatMap((board) =>
-      horizontalWords
-        .map((word) => getBoardWithWordInRow({ board, word, row }))
-        .filter((board, index) => {
-          if (index % 500000 === 0) {
-            console.log(board);
-          }
+    newValidPartialBoards = validPartialBoards.flatMap(
+      (board, rootBoardIndex) => {
+        if (rootBoardIndex % 500 === 0) {
+          console.log(
+            `${chalk.red(
+              ((rootBoardIndex / validPartialBoards.length) * 100).toFixed(1)
+            )}% - checking row ${chalk.green(
+              row + 1
+            )} for the board below (${chalk.blue(
+              rootBoardIndex
+            )} out of ${chalk.blue(validPartialBoards.length)})`
+          );
+          console.log(board);
+        }
 
-          return getIsVerticalPartValid({ board, verticalWords });
-        })
+        return horizontalWords
+          .map((word) => getBoardWithWordInRow({ board, word, row }))
+          .filter((board) => {
+            return getIsVerticalPartValid({
+              board,
+              verticalWords,
+              shouldValidateHorizontal: row > 2,
+            });
+          });
+      }
     );
 
     validPartialBoards = newValidPartialBoards;

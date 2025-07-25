@@ -1,15 +1,15 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { popularWordsMayIncludeWordsMissingInSpellchecker } from "../build-spelling-checker/dictionaries/pl";
+import popularWords from "../../public/dictionaries/pl/popular/index.json";
 import { findBoards } from "./utils/finder";
 
 const lang = "pl";
 
 const validBoards = findBoards({
   size: {
-    rows: 5,
-    columns: 5,
+    rows: 4,
+    columns: 4,
   },
-  words: popularWordsMayIncludeWordsMissingInSpellchecker,
+  words: popularWords,
 });
 
 console.log(validBoards);

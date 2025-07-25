@@ -1,17 +1,12 @@
 import { readFileSync } from "node:fs";
-
-import { DICTIONARIES } from "../../../resources/pl";
-
-import { getWordsFromDictionary } from "../utils/dictionary";
+import { buildPopular, buildSpellingChecker } from "./utils/builder";
+import { getWordsFromDictionary } from "./utils/dictionary";
+import { DICTIONARIES } from "../../resources/pl";
 
 const lang = "pl";
 
 const spellcheckerDictionary = readFileSync(
   `./resources/${lang}/${DICTIONARIES.spellchecker.dir}/dictionary.txt`,
-  "utf-8"
-);
-const frequencyDictionary = readFileSync(
-  `./resources/${lang}/${DICTIONARIES.popularity.dir}/dictionary.txt`,
   "utf-8"
 );
 
@@ -20,7 +15,17 @@ const spellcheckerWords = getWordsFromDictionary(spellcheckerDictionary, {
   lang,
 });
 
-export const words = spellcheckerWords;
+const words = spellcheckerWords;
+
+buildSpellingChecker({
+  lang,
+  words,
+});
+
+const frequencyDictionary = readFileSync(
+  `./resources/${lang}/${DICTIONARIES.popularity.dir}/dictionary.txt`,
+  "utf-8"
+);
 
 const frequencyWords = getWordsFromDictionary(frequencyDictionary, {
   pattern: "word ignore",
@@ -34,5 +39,13 @@ const frequencyWordsFirstXPercentage = frequencyWords.slice(
   Math.floor(frequencyWords.length * XPercentage)
 );
 
-export const popularWordsMayIncludeWordsMissingInSpellchecker =
-  frequencyWordsFirstXPercentage;
+const wordsSet = new Set(words);
+
+export const popularWords = frequencyWordsFirstXPercentage.filter((word) =>
+  wordsSet.has(word)
+);
+
+buildPopular({
+  lang,
+  words: popularWords,
+});
