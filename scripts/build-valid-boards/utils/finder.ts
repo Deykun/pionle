@@ -12,6 +12,7 @@ export type FinderMeta = {
     rows: number;
     columns: number;
   };
+  boardStartingWith: string;
   boards: {
     all: number;
     allWordsUnique: number;
@@ -130,6 +131,8 @@ type FindBoardParams = {
     rows: number;
     columns: number;
   };
+  boardStartingWith?: string;
+  horizontalWordsLimit?: number;
   words: string[];
 };
 
@@ -143,6 +146,8 @@ type BoardsByType = {
 export const findBoards = ({
   size,
   words,
+  boardStartingWith = "",
+  horizontalWordsLimit,
 }: FindBoardParams): {
   boardsByType: BoardsByType;
   meta: FinderMeta;
@@ -155,7 +160,9 @@ export const findBoards = ({
     )} boards.`
   );
 
-  const horizontalWords = words.filter((word) => word.length === size.columns);
+  const horizontalWords = words
+    .filter((word) => word.length === size.columns)
+    .slice(0, horizontalWordsLimit || words.length);
   const verticalWords =
     size.columns === size.rows
       ? horizontalWords
@@ -181,6 +188,7 @@ export const findBoards = ({
       usedForRows: horizontalWords.length,
       usedForColumns: verticalWords.length,
     },
+    boardStartingWith,
     boards: {
       all: 0,
       allWordsUnique: 0,
@@ -195,9 +203,23 @@ export const findBoards = ({
 
   const emptyBoard = createEmptyBoard(size);
 
-  let validPartialBoards: FinderBoard[] = horizontalWords.map((word) =>
-    getBoardWithWordInRow({ board: emptyBoard, word, row: 0 })
-  );
+  let validPartialBoards: FinderBoard[] = horizontalWords
+    .filter((word) => {
+      return word.startsWith(boardStartingWith);
+    })
+    .map((word) => getBoardWithWordInRow({ board: emptyBoard, word, row: 0 }));
+
+  if (boardStartingWith) {
+    console.log(" ");
+    console.log(
+      `boardStartingWith = "${chalk.red(
+        boardStartingWith
+      )}" limited number of starting boards from ${chalk.green(
+        horizontalWords.length
+      )} to ${chalk.green(validPartialBoards.length)}.`
+    );
+    console.log(" ");
+  }
 
   let newValidPartialBoards: FinderBoard[] = [];
   for (let row = 1; row < size.rows; row++) {
@@ -205,39 +227,45 @@ export const findBoards = ({
 
     newValidPartialBoards = validPartialBoards.flatMap(
       (board, rootBoardIndex) => {
-        if (rootBoardIndex % 500 === 0) {
-          const { progressPercent, timeLeftText } = timerStatus({
-            progressPercent: rootBoardIndex / validPartialBoards.length,
-            key: "row",
-          });
-          const { timePassedText: timePassedTextInTotal } = timerStatus({
-            key: "findBoards",
-          });
-          console.log(
-            [
-              `${chalk.red(progressPercent)}% - checking row ${chalk.green(
-                row + 1
-              )} for the board below (${chalk.blue(
-                formatLargeNumber(rootBoardIndex)
-              )} out of ${chalk.blue(
-                formatLargeNumber(validPartialBoards.length)
-              )} completed`,
-              timeLeftText
-                ? ` - will finish in ${chalk.yellow(
-                    timeLeftText
-                  )} - entire process running for ${chalk.gray(
-                    timePassedTextInTotal
-                  )})`
-                : ")",
-            ]
-              .filter(Boolean)
-              .join("")
-          );
-          console.log(board);
-        }
-
         return horizontalWords
-          .map((word) => getBoardWithWordInRow({ board, word, row }))
+          .map((word, wordIndex) => {
+            if (
+              wordIndex !== 0 &&
+              rootBoardIndex !== 0 &&
+              (wordIndex * rootBoardIndex) % 300000 === 0
+            ) {
+              const { progressPercent, timeLeftText } = timerStatus({
+                progressPercent: rootBoardIndex / validPartialBoards.length,
+                key: "row",
+              });
+              const { timePassedText: timePassedTextInTotal } = timerStatus({
+                key: "findBoards",
+              });
+              console.log(
+                [
+                  `${chalk.red(progressPercent)}% - checking row ${chalk.green(
+                    row + 1
+                  )} for the board below (${chalk.blue(
+                    formatLargeNumber(rootBoardIndex)
+                  )} out of ${chalk.blue(
+                    formatLargeNumber(validPartialBoards.length)
+                  )} completed`,
+                  timeLeftText
+                    ? ` - will finish in ${chalk.yellow(
+                        timeLeftText
+                      )} ${chalk.gray(
+                        `- entire process running for ${timePassedTextInTotal}`
+                      )})`
+                    : ")",
+                ]
+                  .filter(Boolean)
+                  .join("")
+              );
+              console.log(getBoardWithWordInRow({ board, word, row }));
+            }
+
+            return getBoardWithWordInRow({ board, word, row });
+          })
           .filter((board) => {
             return getIsVerticalPartValid({
               board,

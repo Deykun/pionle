@@ -5,43 +5,51 @@ import { findBoards } from "./utils/finder";
 const lang = "pl";
 
 const size = {
-  rows: 4,
-  columns: 3,
+  rows: 5,
+  columns: 5,
 };
+
+const boardStartingWith = "a";
 
 const { boardsByType, meta } = findBoards({
   size,
   words: popularWords,
+  boardStartingWith,
+  horizontalWordsLimit: 6000,
 });
 
-if (!existsSync(`./public/dictionaries/${lang}/solutions`)) {
-  mkdirSync(`./public/dictionaries/${lang}/solutions`, {
+const solutionDir = `${lang}/solutions/${size.rows}x${size.columns}`;
+
+if (!existsSync(`./public/dictionaries/${solutionDir}`)) {
+  mkdirSync(`./public/dictionaries/${solutionDir}`, {
     recursive: true,
   });
 }
 
+const fileAffix = boardStartingWith ? `-${boardStartingWith}` : "";
+
 if (boardsByType.allWordsUnique.length > 0) {
   writeFileSync(
-    `./public/dictionaries/${lang}/solutions/solution-${size.rows}x${size.columns}-uniq.json`,
+    `./public/dictionaries/${solutionDir}/${size.rows}x${size.columns}${fileAffix}-uniq.json`,
     JSON.stringify(boardsByType.allWordsUnique)
   );
 }
 
 if (boardsByType.allWordsMirrored.length > 0) {
   writeFileSync(
-    `./public/dictionaries/${lang}/solutions/solution-${size.rows}x${size.columns}-mirrored.json`,
+    `./public/dictionaries/${solutionDir}/${size.rows}x${size.columns}${fileAffix}-mirrored.json`,
     JSON.stringify(boardsByType.allWordsMirrored)
   );
 }
 
 if (boardsByType.someWordsDuplicated.length > 0) {
   writeFileSync(
-    `./public/dictionaries/${lang}/solutions/solution-${size.rows}x${size.columns}-duplicated.json`,
+    `./public/dictionaries/${solutionDir}/${size.rows}x${size.columns}${fileAffix}-duplicated.json`,
     JSON.stringify(boardsByType.someWordsDuplicated)
   );
 }
 
 writeFileSync(
-  `./public/dictionaries/${lang}/solutions/solution-${size.rows}x${size.columns}-meta.json`,
+  `./public/dictionaries/${solutionDir}/${size.rows}x${size.columns}${fileAffix}-meta.json`,
   JSON.stringify(meta)
 );
