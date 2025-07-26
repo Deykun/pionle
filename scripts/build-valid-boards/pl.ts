@@ -9,7 +9,7 @@ const size = {
   columns: 5,
 };
 
-const boardStartingWith = "a";
+const boardStartingWith = "b";
 
 const { boardsByType, meta } = findBoards({
   size,

@@ -1,6 +1,6 @@
 import chalk from "chalk";
 
-import { timerStart, timerStatus } from "../../utils/time";
+import { formatDuration, timerStart, timerStatus } from "../../utils/time";
 import { formatLargeNumber } from "../../../src/utils/format";
 
 import { createEmptyBoard } from "./board";
@@ -33,6 +33,7 @@ export type FinderMeta = {
 };
 
 const cloneObject = <T>(object: T) => {
+  // If skipped will be much more efficent
   return JSON.parse(JSON.stringify(object)) as T;
 };
 
@@ -225,6 +226,12 @@ export const findBoards = ({
   for (let row = 1; row < size.rows; row++) {
     timerStart({ key: "row" });
 
+    let nextRowPrediction = {
+      valid: 0,
+      invalid: 0,
+      max: validPartialBoards.length * horizontalWords.length,
+    };
+
     newValidPartialBoards = validPartialBoards.flatMap(
       (board, rootBoardIndex) => {
         return horizontalWords
@@ -232,45 +239,86 @@ export const findBoards = ({
             if (
               wordIndex !== 0 &&
               rootBoardIndex !== 0 &&
-              (wordIndex * rootBoardIndex) % 300000 === 0
+              (wordIndex * rootBoardIndex) % 500000 === 0
             ) {
-              const { progressPercent, timeLeftText } = timerStatus({
-                progressPercent: rootBoardIndex / validPartialBoards.length,
-                key: "row",
-              });
+              const { progressPercent, timeLeftText, timePassedInSeconds } =
+                timerStatus({
+                  progressPercent: rootBoardIndex / validPartialBoards.length,
+                  key: "row",
+                });
               const { timePassedText: timePassedTextInTotal } = timerStatus({
                 key: "findBoards",
               });
+
+              const numberOfBoardsInNextStep = nextRowPrediction.valid
+                ? Math.floor(
+                    (nextRowPrediction.valid /
+                      (nextRowPrediction.valid + nextRowPrediction.invalid)) *
+                      nextRowPrediction.max
+                  )
+                : 0;
+
+              let durationOfNextStep = "";
+              if (numberOfBoardsInNextStep && row + 1 !== size.rows) {
+                const speedPerBoard = rootBoardIndex / timePassedInSeconds;
+                durationOfNextStep = formatDuration(
+                  numberOfBoardsInNextStep / speedPerBoard
+                );
+              }
+
+              const boardBeingChecked = getBoardWithWordInRow({
+                board,
+                word,
+                row,
+              });
+
               console.log(
-                [
-                  `${chalk.red(progressPercent)}% - checking row ${chalk.green(
-                    row + 1
-                  )} for the board below (${chalk.blue(
-                    formatLargeNumber(rootBoardIndex)
-                  )} out of ${chalk.blue(
-                    formatLargeNumber(validPartialBoards.length)
-                  )} completed`,
-                  timeLeftText
-                    ? ` - will finish in ${chalk.yellow(
-                        timeLeftText
-                      )} ${chalk.gray(
-                        `- entire process running for ${timePassedTextInTotal}`
-                      )})`
-                    : ")",
-                ]
-                  .filter(Boolean)
-                  .join("")
+                `${chalk.red(progressPercent)}% - checking row ${chalk.green(
+                  row + 1
+                )} for the board below - ${chalk.blue(
+                  formatLargeNumber(rootBoardIndex)
+                )} out of ${chalk.blue(
+                  formatLargeNumber(validPartialBoards.length)
+                )} completed`,
+                timeLeftText
+                  ? `\nWill finish in ${chalk.yellow(
+                      timeLeftText
+                    )} ${chalk.gray(
+                      `(entire process running for ${timePassedTextInTotal})`
+                    )}`
+                  : "",
+                numberOfBoardsInNextStep && row + 1 !== size.rows
+                  ? `\nThe number of boards in next row ${chalk.blue(
+                      formatLargeNumber(numberOfBoardsInNextStep)
+                    )} and will take to finish ${chalk.yellow(
+                      durationOfNextStep
+                    )}`
+                  : "",
+                numberOfBoardsInNextStep && row + 1 === size.rows
+                  ? `\nThe number of expected valid boards ${chalk.green(
+                      formatLargeNumber(numberOfBoardsInNextStep)
+                    )}`
+                  : "",
+                "\n",
+                boardBeingChecked
               );
-              console.log(getBoardWithWordInRow({ board, word, row }));
             }
 
             return getBoardWithWordInRow({ board, word, row });
           })
           .filter((board) => {
-            return getIsVerticalPartValid({
+            const isValid = getIsVerticalPartValid({
               board,
               verticalWords,
             });
+
+            if (isValid) {
+              nextRowPrediction.valid += 1;
+            } else {
+              nextRowPrediction.invalid += 1;
+            }
+
+            return isValid;
           });
       }
     );
