@@ -29,6 +29,7 @@ export type FinderMeta = {
     row: number;
     durationInSeconds: number;
     boards: number;
+    combinations: number;
   }[];
 };
 
@@ -54,8 +55,17 @@ const existingStartsCache: [
   Set<string>,
   Set<string>,
   Set<string>,
+  Set<string>,
   Set<string>
-] = [new Set(), new Set(), new Set(), new Set(), new Set(), new Set()];
+] = [
+  new Set(),
+  new Set(),
+  new Set(),
+  new Set(),
+  new Set(),
+  new Set(),
+  new Set(),
+];
 
 const hasWordStartingWithCache: {
   [start: string]: boolean;
@@ -69,6 +79,7 @@ const buildExistingStartsIndex = (verticalWords: string[]) => {
     existingStartsCache[3].add(word.slice(0, 4));
     existingStartsCache[4].add(word.slice(0, 5));
     existingStartsCache[5].add(word.slice(0, 6));
+    existingStartsCache[6].add(word.slice(0, 7));
 
     if (index % 3000 === 0) {
       console.log(
@@ -144,6 +155,10 @@ type BoardsByType = {
   someWordsDuplicated: FinderBoard[];
 };
 
+type PromisingBoards = {
+  [row: number]: FinderBoard[];
+};
+
 export const findBoards = ({
   size,
   words,
@@ -153,6 +168,7 @@ export const findBoards = ({
 }: FindBoardParams): {
   boardsByType: BoardsByType;
   meta: FinderMeta;
+  promisingBoards: PromisingBoards;
 } => {
   timerStart({ key: "findBoards" });
   console.log(" ");
@@ -201,6 +217,8 @@ export const findBoards = ({
     timePerRow: [],
   };
 
+  let promisingBoards: PromisingBoards = {};
+
   buildExistingStartsIndex(verticalWords);
 
   const emptyBoard = createEmptyBoard(size);
@@ -214,7 +232,6 @@ export const findBoards = ({
         board: emptyBoard,
         word,
         row: 0,
-        shouldClone: true,
       })
     );
 
@@ -247,7 +264,7 @@ export const findBoards = ({
             if (
               wordIndex !== 0 &&
               rootBoardIndex !== 0 &&
-              (wordIndex * rootBoardIndex) % 500000 === 0
+              (wordIndex * rootBoardIndex) % 750000 === 0
             ) {
               const { progressPercent, timeLeftText, timePassedInSeconds } =
                 timerStatus({
@@ -296,9 +313,11 @@ export const findBoards = ({
                     )}`
                   : "",
                 numberOfBoardsInNextStep && row + 1 !== size.rows
-                  ? `\nThe number of expected boards in next row ${chalk.blue(
+                  ? `\nFound ${chalk.blue(
+                      formatLargeNumber(nextRowPrediction.valid)
+                    )} from ${chalk.blue(
                       formatLargeNumber(numberOfBoardsInNextStep)
-                    )} and will take to finish ${chalk.yellow(
+                    )} expected boards in next row. The next step's finish time is ${chalk.yellow(
                       durationOfNextStep
                     )}`
                   : "",
@@ -309,7 +328,12 @@ export const findBoards = ({
                   : "",
                 "\n",
                 "\n",
-                ...boardBeingChecked.map((row) => row.join(" ")).join("\n")
+                ...boardBeingChecked
+                  .map((row) => row.join(" "))
+                  .map((rowWord, index) =>
+                    index === row ? `${rowWord} [?]` : rowWord
+                  )
+                  .join("\n")
               );
             }
 
@@ -317,7 +341,6 @@ export const findBoards = ({
               board,
               word,
               row,
-              shouldClone: true,
             });
           })
           .filter((board) => {
@@ -337,6 +360,19 @@ export const findBoards = ({
       }
     );
 
+    if (row > 2) {
+      // Number of results is small
+      if (newValidPartialBoards.length < 10000) {
+        // Previous isn't huge
+        if (
+          validPartialBoards.length > 0 &&
+          validPartialBoards.length < 50000
+        ) {
+          promisingBoards[row] = validPartialBoards;
+        }
+      }
+    }
+
     validPartialBoards = newValidPartialBoards;
 
     const { timePassedInSeconds } = timerStatus({
@@ -347,6 +383,7 @@ export const findBoards = ({
       row: row + 1,
       durationInSeconds: timePassedInSeconds,
       boards: validPartialBoards.length,
+      combinations: validPartialBoards.length * horizontalWords.length,
     });
 
     console.log(
@@ -417,5 +454,6 @@ export const findBoards = ({
   return {
     meta,
     boardsByType,
+    promisingBoards,
   };
 };
