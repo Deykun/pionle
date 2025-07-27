@@ -41,8 +41,9 @@ const getBoardWithWordInRow = (params: {
   board: FinderBoard;
   word: string;
   row: number;
+  shouldClone?: boolean;
 }) => {
-  const board = cloneObject(params.board);
+  const board = params.shouldClone ? cloneObject(params.board) : params.board;
 
   board[params.row] = params.word.split("");
 
@@ -71,7 +72,7 @@ const buildExistingStartsIndex = (verticalWords: string[]) => {
     existingStartsCache[4].add(word.slice(0, 5));
     existingStartsCache[5].add(word.slice(0, 6));
 
-    if (index % 300 === 0) {
+    if (index % 3000 === 0) {
       console.log(
         `${chalk.red(
           ((index / verticalWords.length) * 100).toFixed(1)
@@ -134,6 +135,7 @@ type FindBoardParams = {
   };
   boardStartingWith?: string;
   horizontalWordsLimit?: number;
+  verticalWordsLimit?: number;
   words: string[];
 };
 
@@ -149,6 +151,7 @@ export const findBoards = ({
   words,
   boardStartingWith = "",
   horizontalWordsLimit,
+  verticalWordsLimit,
 }: FindBoardParams): {
   boardsByType: BoardsByType;
   meta: FinderMeta;
@@ -164,10 +167,10 @@ export const findBoards = ({
   const horizontalWords = words
     .filter((word) => word.length === size.columns)
     .slice(0, horizontalWordsLimit || words.length);
-  const verticalWords =
-    size.columns === size.rows
-      ? horizontalWords
-      : words.filter((word) => word.length === size.rows);
+
+  const verticalWords = words
+    .filter((word) => word.length === size.rows)
+    .slice(0, verticalWordsLimit || horizontalWordsLimit || words.length);
 
   console.log(
     ` - for ${chalk.blue(
@@ -208,7 +211,14 @@ export const findBoards = ({
     .filter((word) => {
       return word.startsWith(boardStartingWith);
     })
-    .map((word) => getBoardWithWordInRow({ board: emptyBoard, word, row: 0 }));
+    .map((word) =>
+      getBoardWithWordInRow({
+        board: emptyBoard,
+        word,
+        row: 0,
+        shouldClone: true,
+      })
+    );
 
   if (boardStartingWith) {
     console.log(" ");
@@ -288,7 +298,7 @@ export const findBoards = ({
                     )}`
                   : "",
                 numberOfBoardsInNextStep && row + 1 !== size.rows
-                  ? `\nThe number of boards in next row ${chalk.blue(
+                  ? `\nThe number of expected boards in next row ${chalk.blue(
                       formatLargeNumber(numberOfBoardsInNextStep)
                     )} and will take to finish ${chalk.yellow(
                       durationOfNextStep
@@ -300,7 +310,7 @@ export const findBoards = ({
                     )}`
                   : "",
                 "\n",
-                boardBeingChecked
+                boardBeingChecked.map((row) => " " + row.join(" ") + " ")
               );
             }
 

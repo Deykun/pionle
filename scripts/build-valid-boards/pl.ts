@@ -5,17 +5,18 @@ import { findBoards } from "./utils/finder";
 const lang = "pl";
 
 const size = {
-  rows: 5,
-  columns: 5,
+  rows: 7,
+  columns: 7,
 };
 
-const boardStartingWith = "b";
+const boardStartingWith = "";
 
 const { boardsByType, meta } = findBoards({
   size,
   words: popularWords,
   boardStartingWith,
   horizontalWordsLimit: 6000,
+  verticalWordsLimit: 12000,
 });
 
 const solutionDir = `${lang}/solutions/${size.rows}x${size.columns}`;
@@ -31,25 +32,25 @@ const fileAffix = boardStartingWith ? `-${boardStartingWith}` : "";
 if (boardsByType.allWordsUnique.length > 0) {
   writeFileSync(
     `./public/dictionaries/${solutionDir}/${size.rows}x${size.columns}${fileAffix}-uniq.json`,
-    JSON.stringify(boardsByType.allWordsUnique)
+    JSON.stringify(boardsByType.allWordsUnique, undefined, 2)
   );
 }
 
 if (boardsByType.allWordsMirrored.length > 0) {
   writeFileSync(
     `./public/dictionaries/${solutionDir}/${size.rows}x${size.columns}${fileAffix}-mirrored.json`,
-    JSON.stringify(boardsByType.allWordsMirrored)
+    JSON.stringify(boardsByType.allWordsMirrored, undefined, 2)
   );
 }
 
 if (boardsByType.someWordsDuplicated.length > 0) {
   writeFileSync(
     `./public/dictionaries/${solutionDir}/${size.rows}x${size.columns}${fileAffix}-duplicated.json`,
-    JSON.stringify(boardsByType.someWordsDuplicated)
+    JSON.stringify(boardsByType.someWordsDuplicated, undefined, 2)
   );
 }
 
 writeFileSync(
   `./public/dictionaries/${solutionDir}/${size.rows}x${size.columns}${fileAffix}-meta.json`,
-  JSON.stringify(meta)
+  JSON.stringify(meta, undefined, 2)
 );
