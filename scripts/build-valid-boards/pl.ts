@@ -15,8 +15,8 @@ const { boardsByType, meta } = findBoards({
   size,
   words: popularWords,
   boardStartingWith,
-  horizontalWordsLimit: 6000,
-  verticalWordsLimit: 12000,
+  horizontalWordsLimit: 7000,
+  verticalWordsLimit: 14000,
 });
 
 const solutionDir = `${lang}/solutions/${size.rows}x${size.columns}`;

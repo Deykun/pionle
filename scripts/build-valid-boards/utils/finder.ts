@@ -32,18 +32,16 @@ export type FinderMeta = {
   }[];
 };
 
-const cloneObject = <T>(object: T) => {
-  // If skipped will be much more efficent
-  return JSON.parse(JSON.stringify(object)) as T;
+const cloneBoard = (board: FinderBoard) => {
+  return board.map((row) => row.map((cell) => cell));
 };
 
 const getBoardWithWordInRow = (params: {
   board: FinderBoard;
   word: string;
   row: number;
-  shouldClone?: boolean;
 }) => {
-  const board = params.shouldClone ? cloneObject(params.board) : params.board;
+  const board = cloneBoard(params.board);
 
   board[params.row] = params.word.split("");
 
@@ -310,11 +308,17 @@ export const findBoards = ({
                     )}`
                   : "",
                 "\n",
-                boardBeingChecked.map((row) => " " + row.join(" ") + " ")
+                "\n",
+                ...boardBeingChecked.map((row) => row.join(" ")).join("\n")
               );
             }
 
-            return getBoardWithWordInRow({ board, word, row });
+            return getBoardWithWordInRow({
+              board,
+              word,
+              row,
+              shouldClone: true,
+            });
           })
           .filter((board) => {
             const isValid = getIsVerticalPartValid({

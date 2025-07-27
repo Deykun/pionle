@@ -1,6 +1,13 @@
 {
-  "size": { "rows": 7, "columns": 7 },
-  "words": { "passed": 106261, "usedForRows": 6000, "usedForColumns": 3529 },
+  "size": {
+    "rows": 7,
+    "columns": 7
+  },
+  "words": {
+    "passed": 266792,
+    "usedForRows": 7000,
+    "usedForColumns": 14000
+  },
   "boardStartingWith": "",
   "boards": {
     "all": 0,
@@ -8,13 +15,37 @@
     "allWordsMirrored": 0,
     "someWordsDuplicated": 0
   },
-  "durationInSeconds": 6736,
+  "durationInSeconds": 8128,
   "timePerRow": [
-    { "row": 2, "durationInSeconds": 499, "boards": 204587 },
-    { "row": 3, "durationInSeconds": 5272, "boards": 40790 },
-    { "row": 4, "durationInSeconds": 964, "boards": 20 },
-    { "row": 5, "durationInSeconds": 0, "boards": 0 },
-    { "row": 6, "durationInSeconds": 0, "boards": 0 },
-    { "row": 7, "durationInSeconds": 0, "boards": 0 }
+    {
+      "row": 2,
+      "durationInSeconds": 54,
+      "boards": 469374
+    },
+    {
+      "row": 3,
+      "durationInSeconds": 3307,
+      "boards": 696088
+    },
+    {
+      "row": 4,
+      "durationInSeconds": 4753,
+      "boards": 2314
+    },
+    {
+      "row": 5,
+      "durationInSeconds": 13,
+      "boards": 0
+    },
+    {
+      "row": 6,
+      "durationInSeconds": 0,
+      "boards": 0
+    },
+    {
+      "row": 7,
+      "durationInSeconds": 0,
+      "boards": 0
+    }
   ]
 }

@@ -33,7 +33,7 @@ const frequencyWords = getWordsFromDictionary(frequencyDictionary, {
 });
 
 /* Gets only X percentage of most popular words */
-const XPercentage = 0.1; // 829k - first line with 1 frequency, 1491k - last line ~ 55.6%
+const XPercentage = 0.3; // 829k - first line with 1 frequency, 1491k - last line ~ 55.6%
 const frequencyWordsFirstXPercentage = frequencyWords.slice(
   0,
   Math.floor(frequencyWords.length * XPercentage)
