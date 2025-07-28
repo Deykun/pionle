@@ -3,8 +3,6 @@ import chalk from "chalk";
 import { formatDuration, timerStart, timerStatus } from "../../utils/time";
 import { formatLargeNumber } from "../../../src/utils/format";
 
-import { createEmptyBoard } from "./board";
-
 export type FinderBoard = string[][];
 
 export type FinderMeta = {
@@ -56,8 +54,12 @@ const existingStartsCache: [
   Set<string>,
   Set<string>,
   Set<string>,
+  Set<string>,
+  Set<string>,
   Set<string>
 ] = [
+  new Set(),
+  new Set(),
   new Set(),
   new Set(),
   new Set(),
@@ -80,6 +82,8 @@ const buildExistingStartsIndex = (verticalWords: string[]) => {
     existingStartsCache[4].add(word.slice(0, 5));
     existingStartsCache[5].add(word.slice(0, 6));
     existingStartsCache[6].add(word.slice(0, 7));
+    existingStartsCache[7].add(word.slice(0, 8));
+    existingStartsCache[8].add(word.slice(0, 9));
 
     if (index % 3000 === 0) {
       console.log(
@@ -121,8 +125,7 @@ const getIsVerticalPartValid = (params: {
   for (let column = 0; column < params.board[0].length; column++) {
     const wordCreatedVertically = params.board
       .map((row) => row[column])
-      .join("")
-      .trim();
+      .join("");
 
     const hasWordStartingWith = getHasWordsStartingWith(
       wordCreatedVertically,
@@ -221,15 +224,13 @@ export const findBoards = ({
 
   buildExistingStartsIndex(verticalWords);
 
-  const emptyBoard = createEmptyBoard(size);
-
   let validPartialBoards: FinderBoard[] = horizontalWords
     .filter((word) => {
       return word.startsWith(boardStartingWith);
     })
     .map((word) =>
       getBoardWithWordInRow({
-        board: emptyBoard,
+        board: [],
         word,
         row: 0,
       })
@@ -300,26 +301,30 @@ export const findBoards = ({
               console.log(
                 `${chalk.red(progressPercent)}% - checking row ${chalk.green(
                   row + 1
+                )} / ${chalk.green(
+                  size.rows
                 )} for the board below - ${chalk.blue(
                   formatLargeNumber(rootBoardIndex)
                 )} out of ${chalk.blue(
                   formatLargeNumber(validPartialBoards.length)
-                )} completed`,
+                )} completed.`,
                 timeLeftText
                   ? `\nWill finish in ${chalk.yellow(
                       timeLeftText
                     )} ${chalk.gray(
                       `(entire process running for ${timePassedTextInTotal})`
-                    )}`
+                    )}.`
                   : "",
                 numberOfBoardsInNextStep && row + 1 !== size.rows
                   ? `\nFound ${chalk.blue(
                       formatLargeNumber(nextRowPrediction.valid)
                     )} from ${chalk.blue(
                       formatLargeNumber(numberOfBoardsInNextStep)
-                    )} expected boards in next row. The next step's finish time is ${chalk.yellow(
+                    )} expected boards for the next row. The next row ${chalk.green(
+                      row + 1 + 1
+                    )} / ${chalk.green(size.rows)} will take ${chalk.yellow(
                       durationOfNextStep
-                    )}`
+                    )}.`
                   : "",
                 numberOfBoardsInNextStep && row + 1 === size.rows
                   ? `\nThe number of expected valid boards ${chalk.green(
@@ -333,7 +338,8 @@ export const findBoards = ({
                   .map((rowWord, index) =>
                     index === row ? `${rowWord} [?]` : rowWord
                   )
-                  .join("\n")
+                  .join("\n"),
+                "\n"
               );
             }
 
@@ -364,10 +370,16 @@ export const findBoards = ({
       // Number of results is small
       if (newValidPartialBoards.length < 10000) {
         // Previous isn't huge
+        const limitForHuge = row < 4 ? 50000 : 300000;
         if (
           validPartialBoards.length > 0 &&
-          validPartialBoards.length < 50000
+          validPartialBoards.length < limitForHuge
         ) {
+          // Resetting previous if set
+          if (validPartialBoards.length > 150000) {
+            promisingBoards = {};
+          }
+
           promisingBoards[row] = validPartialBoards;
         }
       }

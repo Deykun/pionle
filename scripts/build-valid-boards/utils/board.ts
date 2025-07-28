@@ -1,6 +1,6 @@
 import type { FinderBoard } from "./finder";
 
-const createEmptyArray = (length: number) => new Array(length).fill(" ");
+const createEmptyArray = (length: number) => new Array(length).fill("_");
 
 export const createEmptyBoard = (size: { rows: number; columns: number }) => {
   const board: FinderBoard = [];
