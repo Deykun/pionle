@@ -31,7 +31,13 @@ export const type = (keyCap: string) => {
 
   if (keyCap === "enter") {
     const { typed } = useKeyboardStore.getState();
-    submitWord(typed);
+    submitWord(typed).then((isSuccess) => {
+      if (isSuccess) {
+        useKeyboardStore.setState({
+          typed: "",
+        });
+      }
+    });
 
     return;
   }

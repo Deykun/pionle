@@ -44,6 +44,7 @@ export const BoardCell = ({ row, column }: Props) => {
         "size-10 leading-10 rounded-sm",
         "text-center uppercase font-bold text-transparent",
         "relative",
+        "text-white",
         {
           "bg-green text-white": type === "guessed",
           "border-1 text-yellow-600 border-yellow-300 leading-9":
@@ -56,10 +57,14 @@ export const BoardCell = ({ row, column }: Props) => {
       )}
     >
       <span
-        className={cn("text-sm duration-500 scale-1 opacity-100", {
-          "scale-0 opacity-0": character.length === 0,
-          "text-md": type === "guessed",
-        })}
+        className={cn(
+          "text-sm opacity-100",
+          "duration-500 transition-opacity",
+          {
+            "text-sm opacity-0": character.length === 0,
+            "text-md": type === "guessed",
+          }
+        )}
       >
         {character}
       </span>
