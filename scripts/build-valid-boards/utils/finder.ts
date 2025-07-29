@@ -1,9 +1,7 @@
 import chalk from "chalk";
 
-import { timerStart, timerStatus } from "../../utils/time";
+import { formatDuration, timerStart, timerStatus } from "../../utils/time";
 import { formatLargeNumber } from "../../../src/utils/format";
-
-import { createEmptyBoard } from "./board";
 
 export type FinderBoard = string[][];
 
@@ -12,6 +10,7 @@ export type FinderMeta = {
     rows: number;
     columns: number;
   };
+  boardStartingWith: string;
   boards: {
     all: number;
     allWordsUnique: number;
@@ -28,11 +27,12 @@ export type FinderMeta = {
     row: number;
     durationInSeconds: number;
     boards: number;
+    combinations: number;
   }[];
 };
 
-const cloneObject = <T>(object: T) => {
-  return JSON.parse(JSON.stringify(object)) as T;
+const cloneBoard = (board: FinderBoard) => {
+  return board.map((row) => row.map((cell) => cell));
 };
 
 const getBoardWithWordInRow = (params: {
@@ -40,7 +40,7 @@ const getBoardWithWordInRow = (params: {
   word: string;
   row: number;
 }) => {
-  const board = cloneObject(params.board);
+  const board = cloneBoard(params.board);
 
   board[params.row] = params.word.split("");
 
@@ -53,8 +53,21 @@ const existingStartsCache: [
   Set<string>,
   Set<string>,
   Set<string>,
+  Set<string>,
+  Set<string>,
+  Set<string>,
   Set<string>
-] = [new Set(), new Set(), new Set(), new Set(), new Set(), new Set()];
+] = [
+  new Set(),
+  new Set(),
+  new Set(),
+  new Set(),
+  new Set(),
+  new Set(),
+  new Set(),
+  new Set(),
+  new Set(),
+];
 
 const hasWordStartingWithCache: {
   [start: string]: boolean;
@@ -68,8 +81,11 @@ const buildExistingStartsIndex = (verticalWords: string[]) => {
     existingStartsCache[3].add(word.slice(0, 4));
     existingStartsCache[4].add(word.slice(0, 5));
     existingStartsCache[5].add(word.slice(0, 6));
+    existingStartsCache[6].add(word.slice(0, 7));
+    existingStartsCache[7].add(word.slice(0, 8));
+    existingStartsCache[8].add(word.slice(0, 9));
 
-    if (index % 300 === 0) {
+    if (index % 3000 === 0) {
       console.log(
         `${chalk.red(
           ((index / verticalWords.length) * 100).toFixed(1)
@@ -109,8 +125,7 @@ const getIsVerticalPartValid = (params: {
   for (let column = 0; column < params.board[0].length; column++) {
     const wordCreatedVertically = params.board
       .map((row) => row[column])
-      .join("")
-      .trim();
+      .join("");
 
     const hasWordStartingWith = getHasWordsStartingWith(
       wordCreatedVertically,
@@ -130,6 +145,9 @@ type FindBoardParams = {
     rows: number;
     columns: number;
   };
+  boardStartingWith?: string;
+  horizontalWordsLimit?: number;
+  verticalWordsLimit?: number;
   words: string[];
 };
 
@@ -140,12 +158,20 @@ type BoardsByType = {
   someWordsDuplicated: FinderBoard[];
 };
 
+type PromisingBoards = {
+  [row: number]: FinderBoard[];
+};
+
 export const findBoards = ({
   size,
   words,
+  boardStartingWith = "",
+  horizontalWordsLimit,
+  verticalWordsLimit,
 }: FindBoardParams): {
   boardsByType: BoardsByType;
   meta: FinderMeta;
+  promisingBoards: PromisingBoards;
 } => {
   timerStart({ key: "findBoards" });
   console.log(" ");
@@ -155,11 +181,13 @@ export const findBoards = ({
     )} boards.`
   );
 
-  const horizontalWords = words.filter((word) => word.length === size.columns);
-  const verticalWords =
-    size.columns === size.rows
-      ? horizontalWords
-      : words.filter((word) => word.length === size.rows);
+  const horizontalWords = words
+    .filter((word) => word.length === size.columns)
+    .slice(0, horizontalWordsLimit || words.length);
+
+  const verticalWords = words
+    .filter((word) => word.length === size.rows)
+    .slice(0, verticalWordsLimit || horizontalWordsLimit || words.length);
 
   console.log(
     ` - for ${chalk.blue(
@@ -181,6 +209,7 @@ export const findBoards = ({
       usedForRows: horizontalWords.length,
       usedForColumns: verticalWords.length,
     },
+    boardStartingWith,
     boards: {
       all: 0,
       allWordsUnique: 0,
@@ -191,61 +220,170 @@ export const findBoards = ({
     timePerRow: [],
   };
 
+  let promisingBoards: PromisingBoards = {};
+
   buildExistingStartsIndex(verticalWords);
 
-  const emptyBoard = createEmptyBoard(size);
+  let validPartialBoards: FinderBoard[] = horizontalWords
+    .filter((word) => {
+      return word.startsWith(boardStartingWith);
+    })
+    .map((word) =>
+      getBoardWithWordInRow({
+        board: [],
+        word,
+        row: 0,
+      })
+    );
 
-  let validPartialBoards: FinderBoard[] = horizontalWords.map((word) =>
-    getBoardWithWordInRow({ board: emptyBoard, word, row: 0 })
-  );
+  if (boardStartingWith) {
+    console.log(" ");
+    console.log(
+      `boardStartingWith = "${chalk.red(
+        boardStartingWith
+      )}" limited number of starting boards from ${chalk.green(
+        horizontalWords.length
+      )} to ${chalk.green(validPartialBoards.length)}.`
+    );
+    console.log(" ");
+  }
 
   let newValidPartialBoards: FinderBoard[] = [];
   for (let row = 1; row < size.rows; row++) {
     timerStart({ key: "row" });
 
+    let nextRowPrediction = {
+      valid: 0,
+      invalid: 0,
+      max: validPartialBoards.length * horizontalWords.length,
+    };
+
     newValidPartialBoards = validPartialBoards.flatMap(
       (board, rootBoardIndex) => {
-        if (rootBoardIndex % 500 === 0) {
-          const { progressPercent, timeLeftText } = timerStatus({
-            progressPercent: rootBoardIndex / validPartialBoards.length,
-            key: "row",
-          });
-          const { timePassedText: timePassedTextInTotal } = timerStatus({
-            key: "findBoards",
-          });
-          console.log(
-            [
-              `${chalk.red(progressPercent)}% - checking row ${chalk.green(
-                row + 1
-              )} for the board below (${chalk.blue(
-                formatLargeNumber(rootBoardIndex)
-              )} out of ${chalk.blue(
-                formatLargeNumber(validPartialBoards.length)
-              )} completed`,
-              timeLeftText
-                ? ` - will finish in ${chalk.yellow(
-                    timeLeftText
-                  )} - entire process running for ${chalk.gray(
-                    timePassedTextInTotal
-                  )})`
-                : ")",
-            ]
-              .filter(Boolean)
-              .join("")
-          );
-          console.log(board);
-        }
-
         return horizontalWords
-          .map((word) => getBoardWithWordInRow({ board, word, row }))
+          .map((word, wordIndex) => {
+            if (
+              wordIndex !== 0 &&
+              rootBoardIndex !== 0 &&
+              (wordIndex * rootBoardIndex) % 750000 === 0
+            ) {
+              const { progressPercent, timeLeftText, timePassedInSeconds } =
+                timerStatus({
+                  progressPercent: rootBoardIndex / validPartialBoards.length,
+                  key: "row",
+                });
+              const { timePassedText: timePassedTextInTotal } = timerStatus({
+                key: "findBoards",
+              });
+
+              const numberOfBoardsInNextStep = nextRowPrediction.valid
+                ? Math.floor(
+                    (nextRowPrediction.valid /
+                      (nextRowPrediction.valid + nextRowPrediction.invalid)) *
+                      nextRowPrediction.max
+                  )
+                : 0;
+
+              let durationOfNextStep = "";
+              if (numberOfBoardsInNextStep && row + 1 !== size.rows) {
+                const speedPerBoard = rootBoardIndex / timePassedInSeconds;
+                durationOfNextStep = formatDuration(
+                  numberOfBoardsInNextStep / speedPerBoard
+                );
+              }
+
+              const boardBeingChecked = getBoardWithWordInRow({
+                board,
+                word,
+                row,
+              });
+
+              console.log(
+                `${chalk.red(progressPercent)}% - checking row ${chalk.green(
+                  row + 1
+                )} / ${chalk.green(
+                  size.rows
+                )} for the board below - ${chalk.blue(
+                  formatLargeNumber(rootBoardIndex)
+                )} out of ${chalk.blue(
+                  formatLargeNumber(validPartialBoards.length)
+                )} completed.`,
+                timeLeftText
+                  ? `\nWill finish in ${chalk.yellow(
+                      timeLeftText
+                    )} ${chalk.gray(
+                      `(entire process running for ${timePassedTextInTotal})`
+                    )}.`
+                  : "",
+                numberOfBoardsInNextStep && row + 1 !== size.rows
+                  ? `\nFound ${chalk.blue(
+                      formatLargeNumber(nextRowPrediction.valid)
+                    )} from ${chalk.blue(
+                      formatLargeNumber(numberOfBoardsInNextStep)
+                    )} expected boards for the next row. The next row ${chalk.green(
+                      row + 1 + 1
+                    )} / ${chalk.green(size.rows)} will take ${chalk.yellow(
+                      durationOfNextStep
+                    )}.`
+                  : "",
+                numberOfBoardsInNextStep && row + 1 === size.rows
+                  ? `\nThe number of expected valid boards ${chalk.green(
+                      formatLargeNumber(numberOfBoardsInNextStep)
+                    )}`
+                  : "",
+                "\n",
+                "\n",
+                ...boardBeingChecked
+                  .map((row) => row.join(" "))
+                  .map((rowWord, index) =>
+                    index === row ? `${rowWord} [?]` : rowWord
+                  )
+                  .join("\n"),
+                "\n"
+              );
+            }
+
+            return getBoardWithWordInRow({
+              board,
+              word,
+              row,
+            });
+          })
           .filter((board) => {
-            return getIsVerticalPartValid({
+            const isValid = row < 2 || getIsVerticalPartValid({
               board,
               verticalWords,
             });
+
+            if (isValid) {
+              nextRowPrediction.valid += 1;
+            } else {
+              nextRowPrediction.invalid += 1;
+            }
+
+            return isValid;
           });
       }
     );
+
+    if (row > 2) {
+      // Number of results is small
+      if (newValidPartialBoards.length < 10000) {
+        // Previous isn't huge
+        const limitForHuge = row < 4 ? 50000 : 300000;
+        if (
+          validPartialBoards.length > 0 &&
+          validPartialBoards.length < limitForHuge
+        ) {
+          // Resetting previous if set
+          if (validPartialBoards.length > 150000) {
+            promisingBoards = {};
+          }
+
+          promisingBoards[row] = validPartialBoards;
+        }
+      }
+    }
 
     validPartialBoards = newValidPartialBoards;
 
@@ -257,6 +395,7 @@ export const findBoards = ({
       row: row + 1,
       durationInSeconds: timePassedInSeconds,
       boards: validPartialBoards.length,
+      combinations: validPartialBoards.length * horizontalWords.length,
     });
 
     console.log(
@@ -327,5 +466,6 @@ export const findBoards = ({
   return {
     meta,
     boardsByType,
+    promisingBoards,
   };
 };

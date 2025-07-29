@@ -8,10 +8,13 @@ type Board = {
   };
 };
 
-type GuessBoard = Board & {
-  [position: BoardPosition]: {
-    wrongPositions: string[];
-  };
+export type GuessBoardCell = {
+  value: string;
+  wrongPositions: string[];
+};
+
+export type GuessBoard = Board & {
+  [position: BoardPosition]: GuessBoardCell,
 };
 
 type GameStoreState = {
@@ -21,6 +24,7 @@ type GameStoreState = {
   };
   board: GuessBoard;
   solution: Board;
+  guesses: string[];
 };
 
 const getEmptyStateForGrid = (rows: number, columns: number) => {
@@ -29,7 +33,7 @@ const getEmptyStateForGrid = (rows: number, columns: number) => {
   for (let row = 0; row < rows; row++) {
     for (let column = 0; column < columns; column++) {
       board[getBoardPosition(row, column)] = {
-        value: "",
+        value: row === 0 && column === 0 ? "m" : "",
       };
     }
   }
@@ -43,49 +47,60 @@ const getEmptyStateForGrid = (rows: number, columns: number) => {
   };
 };
 
-const getRandomLetter = (alphabet: string) => {
-  const randomIndex = Math.floor(Math.random() * alphabet.length);
-
-  return alphabet[randomIndex].trim();
-};
-
-const getFakeBoard = (rows: number, columns: number) => {
-  const board = getEmptyStateForGrid(rows, columns).board;
-
-  return Object.keys(board).reduce((stack: GuessBoard, position) => {
-    stack[position as BoardPosition] = {
-      value: getRandomLetter("p s      e n     ż d     r    c s            "),
-      wrongPositions: [
-        getRandomLetter("p s      e n     ż d     r    c s            "),
-        getRandomLetter("p s      e n     ż d     r    c s            "),
-        getRandomLetter("l            "),
-        getRandomLetter("p            "),
-        getRandomLetter("e            "),
-      ].filter(Boolean),
-    };
-    return stack;
-  }, {});
-};
-
 const getFakeSolution = (rows: number, columns: number) => {
-  const board = getEmptyStateForGrid(rows, columns).board;
+  const source = [
+    ["m", "o", "ż", "e"],
+    ["a", "p", "e", "l"],
+    ["r", "o", "b", "i"],
+    ["k", "r", "e", "t"],
+    ["a", "u", "r", "a"],
+  ];
 
-  return Object.keys(board).reduce((stack: Board, position) => {
-    stack[position as BoardPosition] = { value: getRandomLetter("abcdefghi") };
-    return stack;
-  }, {});
+  const board: Board = {};
+
+  for (let row = 0; row < rows; row++) {
+    for (let column = 0; column < columns; column++) {
+      board[getBoardPosition(row, column)] = {
+        // It's flipped
+        value: source[column][row],
+      };
+    }
+  }
+
+  return board;
 };
 
 export const useGameStore = create<GameStoreState>()(
   devtools(
     () =>
       ({
-        ...getEmptyStateForGrid(4, 7),
-        board: getFakeBoard(4, 7),
-        solution: getFakeSolution(4, 7),
+        ...getEmptyStateForGrid(4, 5),
+        board: getEmptyStateForGrid(4, 5),
+        solution: getFakeSolution(4, 5),
+        guesses: [],
       } satisfies GameStoreState),
     { name: "gameStore" }
   )
 );
+
+export const submitWord = async (word: string) => {
+  const state = useGameStore.getState();
+  if (word.length !== state.size.columns) {
+    alert("Too short");
+  }
+
+  const charactersPerColumn = word.split("");
+  console.log(charactersPerColumn);
+
+  useGameStore.setState(() => {
+    // const board = board.map
+
+    // getBoardPosition(row, column)
+    // const board = state;
+
+    // board
+    return {};
+  });
+};
 
 export default useGameStore;

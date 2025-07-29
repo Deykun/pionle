@@ -5,43 +5,66 @@ import { findBoards } from "./utils/finder";
 const lang = "pl";
 
 const size = {
-  rows: 4,
-  columns: 3,
+  rows: 7,
+  columns: 7,
 };
 
-const { boardsByType, meta } = findBoards({
+const boardStartingWith = "u";
+
+const { boardsByType, meta, promisingBoards } = findBoards({
   size,
   words: popularWords,
+  boardStartingWith,
+  horizontalWordsLimit: 8000,
+  verticalWordsLimit: 140000,
 });
 
-if (!existsSync(`./public/dictionaries/${lang}/solutions`)) {
-  mkdirSync(`./public/dictionaries/${lang}/solutions`, {
+const solutionDir = `${lang}/solutions/${size.rows}x${size.columns}`;
+const promisingDir = `${lang}/solutions-seeds/${size.rows}x${size.columns}`;
+
+if (!existsSync(`./public/dictionaries/${solutionDir}`)) {
+  mkdirSync(`./public/dictionaries/${solutionDir}`, {
     recursive: true,
   });
 }
 
+if (!existsSync(`./public/dictionaries/${promisingDir}`)) {
+  mkdirSync(`./public/dictionaries/${promisingDir}`, {
+    recursive: true,
+  });
+}
+
+const fileAffix = boardStartingWith ? `-${boardStartingWith}` : "";
+
 if (boardsByType.allWordsUnique.length > 0) {
   writeFileSync(
-    `./public/dictionaries/${lang}/solutions/solution-${size.rows}x${size.columns}-uniq.json`,
-    JSON.stringify(boardsByType.allWordsUnique)
+    `./public/dictionaries/${solutionDir}/${size.rows}x${size.columns}${fileAffix}-uniq.json`,
+    JSON.stringify(boardsByType.allWordsUnique, undefined, 2)
   );
 }
 
 if (boardsByType.allWordsMirrored.length > 0) {
   writeFileSync(
-    `./public/dictionaries/${lang}/solutions/solution-${size.rows}x${size.columns}-mirrored.json`,
-    JSON.stringify(boardsByType.allWordsMirrored)
+    `./public/dictionaries/${solutionDir}/${size.rows}x${size.columns}${fileAffix}-mirrored.json`,
+    JSON.stringify(boardsByType.allWordsMirrored, undefined, 2)
   );
 }
 
 if (boardsByType.someWordsDuplicated.length > 0) {
   writeFileSync(
-    `./public/dictionaries/${lang}/solutions/solution-${size.rows}x${size.columns}-duplicated.json`,
-    JSON.stringify(boardsByType.someWordsDuplicated)
+    `./public/dictionaries/${solutionDir}/${size.rows}x${size.columns}${fileAffix}-duplicated.json`,
+    JSON.stringify(boardsByType.someWordsDuplicated, undefined, 2)
   );
 }
 
 writeFileSync(
-  `./public/dictionaries/${lang}/solutions/solution-${size.rows}x${size.columns}-meta.json`,
-  JSON.stringify(meta)
+  `./public/dictionaries/${solutionDir}/${size.rows}x${size.columns}${fileAffix}-meta.json`,
+  JSON.stringify(meta, undefined, 2)
 );
+
+if (size.rows > 5 || size.columns > 5) {
+  writeFileSync(
+    `./public/dictionaries/${promisingDir}/${size.rows}x${size.columns}${fileAffix}-seed.json`,
+    JSON.stringify(promisingBoards, undefined, 2)
+  );
+}
