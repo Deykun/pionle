@@ -5,17 +5,17 @@ import { findBoards } from "./utils/finder";
 const lang = "pl";
 
 const size = {
-  rows: 6,
-  columns: 6,
+  rows: 7,
+  columns: 7,
 };
 
-const boardStartingWith = "o";
+const boardStartingWith = "u";
 
 const { boardsByType, meta, promisingBoards } = findBoards({
   size,
   words: popularWords,
   boardStartingWith,
-  horizontalWordsLimit: 7000,
+  horizontalWordsLimit: 8000,
   verticalWordsLimit: 140000,
 });
 

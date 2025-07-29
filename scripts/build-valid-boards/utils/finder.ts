@@ -350,7 +350,7 @@ export const findBoards = ({
             });
           })
           .filter((board) => {
-            const isValid = getIsVerticalPartValid({
+            const isValid = row < 2 || getIsVerticalPartValid({
               board,
               verticalWords,
             });
