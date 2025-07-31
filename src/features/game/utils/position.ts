@@ -21,7 +21,7 @@ type UpdateBoardParams = {
   state: GameStoreState;
   modify: (params: {
     cell: GuessBoardCell;
-    value: string;
+    letter: string;
     solution: string;
     restInRow: string[];
     restInColumn: string[];
@@ -48,10 +48,10 @@ export const updateBoard = ({
       }
 
       solutionRowByIndex[row].push(
-        solution[getBoardPosition(row, column)].value
+        solution[getBoardPosition(row, column)].letter
       );
       solutionColumnByIndex[column].push(
-        solution[getBoardPosition(row, column)].value
+        solution[getBoardPosition(row, column)].letter
       );
     }
   }
@@ -69,8 +69,8 @@ export const updateBoard = ({
 
       newBoard[getBoardPosition(row, column)] = modify({
         cell: board[getBoardPosition(row, column)],
-        value: word.at(column) || "",
-        solution: solution[getBoardPosition(row, column)].value,
+        letter: word.at(column) || "",
+        solution: solution[getBoardPosition(row, column)].letter,
         restInRow,
         restInColumn,
       });

@@ -12,44 +12,56 @@ type Props = {
 const EMPTY_ARRAY: string[] = [];
 
 export const BoardCell = ({ row, column }: Props) => {
-  const guessedValue = useGameStore(
-    (store) => store.board[getBoardPosition(row, column)]?.value || ""
+  const guessedLetter = useGameStore(
+    (store) => store.board[getBoardPosition(row, column)]?.letter || ""
   );
-  const wrongPositions = useGameStore(
+  const incorrectPositionLetters = useGameStore(
     (store) =>
-      store.board[getBoardPosition(row, column)]?.wrongPositions || EMPTY_ARRAY
+      store.board[getBoardPosition(row, column)]?.incorrectPositionLetters ||
+      EMPTY_ARRAY
+  );
+  const incorrectLetters = useGameStore(
+    (store) =>
+      store.board[getBoardPosition(row, column)]?.incorrectLetters ||
+      EMPTY_ARRAY
   );
   const typed = useKeyboardStore(
     (state) => state.typed.slice(column, column + 1) || ""
   );
 
   const type = useMemo(() => {
-    if (guessedValue) {
+    if (guessedLetter) {
       return "guessed";
     }
 
-    if (wrongPositions.includes(typed)) {
+    if (incorrectPositionLetters.includes(typed)) {
       return "position";
     }
 
-    return typed ? "regular" : "empty";
-  }, [guessedValue, typed, wrongPositions]);
+    if (incorrectLetters.includes(typed)) {
+      return "wrong";
+    }
 
-  const character = guessedValue || typed;
+    return typed ? "regular" : "empty";
+  }, [guessedLetter, typed, incorrectPositionLetters, incorrectLetters]);
+
+  const character = guessedLetter || typed;
 
   return (
     <span
       key={`${column}-${row}`}
       className={cn(
-        "size-10 leading-10 rounded-sm",
+        "size-11 leading-11 rounded-sm",
         "text-center uppercase font-bold text-transparent",
-        "relative",
-        "text-white",
+        "relative border-1",
+        "text-white leading-11",
         {
-          "bg-green text-white": type === "guessed",
-          "border-1 text-yellow-600 border-yellow-300 leading-9":
-            type === "position",
-          "bg-transparent border-1 text-black border-outline": [
+          "bg-green text-white border-green-800": type === "guessed",
+          "bg-gray-100 text-gray-300 border-gray-100": [
+            "wrong",
+            "position",
+          ].includes(type),
+          "bg-transparent text-black border-gray-200": [
             "regular",
             "empty",
           ].includes(type),
@@ -69,30 +81,19 @@ export const BoardCell = ({ row, column }: Props) => {
         {character}
       </span>
 
-      {type !== "guessed" && wrongPositions.length > 0 && (
+      {[...incorrectPositionLetters, ...incorrectLetters].length > 0 && (
         <span
           className={cn(
-            "absolute bottom-0.25 right-0.25",
-            "font-medium text-yellow-700 leading-none"
+            "absolute bottom-0.25 right-1",
+            "font-bold text-yellow-500",
+            "text-[8px] leading-none",
+            {
+              "text-yellow-100": type === "guessed",
+              "text-yellow-600": type === "position",
+            }
           )}
         >
-          {wrongPositions.map((wrong) => (
-            <span
-              key={wrong}
-              className={cn(
-                "leading-none text-[9px] scale-20",
-                "duration-100 ease-in-out",
-                {
-                  "scale-100":
-                    type === "empty" ||
-                    (type !== "regular" && character === wrong),
-                  "text-red-700": character === wrong,
-                }
-              )}
-            >
-              {wrong}{" "}
-            </span>
-          ))}
+          {incorrectPositionLetters.join(", ")}
         </span>
       )}
     </span>

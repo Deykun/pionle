@@ -8,13 +8,14 @@ import {
 
 type Board = {
   [position: BoardPosition]: {
-    value: string;
+    letter: string;
   };
 };
 
 export type GuessBoardCell = {
-  value: string;
-  wrongPositions: string[];
+  letter: string;
+  incorrectPositionLetters: string[];
+  incorrectLetters: string[];
 };
 
 export type GuessBoard = Board & {
@@ -37,8 +38,9 @@ const getEmptyStateForGrid = (rows: number, columns: number) => {
   for (let row = 0; row < rows; row++) {
     for (let column = 0; column < columns; column++) {
       board[getBoardPosition(row, column)] = {
-        value: "",
-        wrongPositions: [],
+        letter: "",
+        incorrectPositionLetters: [],
+        incorrectLetters: [],
       };
     }
   }
@@ -54,11 +56,11 @@ const getEmptyStateForGrid = (rows: number, columns: number) => {
 
 const getFakeSolution = (rows: number, columns: number) => {
   const source = [
-    ["b", "r", "a", "t", "u"],
-    ["l", "a", "s", "e", "m"],
-    ["a", "s", "t", "m", "y"],
-    ["s", "t", "e", "a", "k"],
-    ["k", "a", "r", "t", "a"],
+    ["c", "z", "o", "ł", "g"],
+    ["z", "a", "p", "a", "l"],
+    ["a", "t", "o", "m", "u"],
+    ["s", "e", "n", "a", "t"],
+    ["u", "m", "y", "ł", "a"],
   ];
 
   const board: Board = {};
@@ -66,7 +68,7 @@ const getFakeSolution = (rows: number, columns: number) => {
   for (let row = 0; row < rows; row++) {
     for (let column = 0; column < columns; column++) {
       board[getBoardPosition(row, column)] = {
-        value: source[row][column],
+        letter: source[row][column],
       };
     }
   }
@@ -96,24 +98,27 @@ export const submitWord = async (word: string) => {
   const board = updateBoard({
     word,
     state,
-    modify: ({ cell, value, solution, restInRow, restInColumn }) => {
-      const isAlreadyGuessed = cell.value;
+    modify: ({ cell, letter, solution, restInRow, restInColumn }) => {
+      const isAlreadyGuessed = cell.letter;
       if (isAlreadyGuessed) {
         return cell;
       }
 
-      const isJustGuessed = value === solution;
+      const isJustGuessed = letter === solution;
       const isWrongPosition =
         !isJustGuessed &&
-        restInRow.includes(value) &&
-        restInColumn.includes(value);
+        restInRow.includes(letter) &&
+        restInColumn.includes(letter);
 
       return {
         ...cell,
-        value: isJustGuessed ? value : "",
-        wrongPositions: isWrongPosition
-          ? Array.from(new Set(...cell.wrongPositions, value))
-          : cell.wrongPositions,
+        letter: isJustGuessed ? letter : "",
+        incorrectPositionLetters: isWrongPosition
+          ? Array.from(new Set([...cell.incorrectPositionLetters, letter]))
+          : cell.incorrectPositionLetters,
+        incorrectLetters: !isJustGuessed
+          ? Array.from(new Set([...cell.incorrectLetters, letter]))
+          : cell.incorrectLetters,
       };
     },
   });
