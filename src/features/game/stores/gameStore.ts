@@ -1,23 +1,28 @@
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
-import { getBoardPosition, type BoardPosition } from "../utils/position";
+import {
+  getBoardPosition,
+  updateBoard,
+  type BoardPosition,
+} from "../utils/position";
 
 type Board = {
   [position: BoardPosition]: {
-    value: string;
+    letter: string;
   };
 };
 
 export type GuessBoardCell = {
-  value: string;
-  wrongPositions: string[];
+  letter: string;
+  incorrectPositionLetters: string[];
+  incorrectLetters: string[];
 };
 
 export type GuessBoard = Board & {
-  [position: BoardPosition]: GuessBoardCell,
+  [position: BoardPosition]: GuessBoardCell;
 };
 
-type GameStoreState = {
+export type GameStoreState = {
   size: {
     rows: number;
     columns: number;
@@ -28,12 +33,14 @@ type GameStoreState = {
 };
 
 const getEmptyStateForGrid = (rows: number, columns: number) => {
-  const board: Board = {};
+  const board: GuessBoard = {};
 
   for (let row = 0; row < rows; row++) {
     for (let column = 0; column < columns; column++) {
       board[getBoardPosition(row, column)] = {
-        value: row === 0 && column === 0 ? "m" : "",
+        letter: "",
+        incorrectPositionLetters: [],
+        incorrectLetters: [],
       };
     }
   }
@@ -49,11 +56,11 @@ const getEmptyStateForGrid = (rows: number, columns: number) => {
 
 const getFakeSolution = (rows: number, columns: number) => {
   const source = [
-    ["m", "o", "ż", "e"],
-    ["a", "p", "e", "l"],
-    ["r", "o", "b", "i"],
-    ["k", "r", "e", "t"],
-    ["a", "u", "r", "a"],
+    ["c", "z", "o", "ł", "g"],
+    ["z", "a", "p", "a", "l"],
+    ["a", "t", "o", "m", "u"],
+    ["s", "e", "n", "a", "t"],
+    ["u", "m", "y", "ł", "a"],
   ];
 
   const board: Board = {};
@@ -61,8 +68,7 @@ const getFakeSolution = (rows: number, columns: number) => {
   for (let row = 0; row < rows; row++) {
     for (let column = 0; column < columns; column++) {
       board[getBoardPosition(row, column)] = {
-        // It's flipped
-        value: source[column][row],
+        letter: source[row][column],
       };
     }
   }
@@ -74,9 +80,8 @@ export const useGameStore = create<GameStoreState>()(
   devtools(
     () =>
       ({
-        ...getEmptyStateForGrid(4, 5),
-        board: getEmptyStateForGrid(4, 5),
-        solution: getFakeSolution(4, 5),
+        ...getEmptyStateForGrid(5, 5),
+        solution: getFakeSolution(5, 5),
         guesses: [],
       } satisfies GameStoreState),
     { name: "gameStore" }
@@ -86,21 +91,44 @@ export const useGameStore = create<GameStoreState>()(
 export const submitWord = async (word: string) => {
   const state = useGameStore.getState();
   if (word.length !== state.size.columns) {
-    alert("Too short");
+    // alert("Too short");
+    return false;
   }
 
-  const charactersPerColumn = word.split("");
-  console.log(charactersPerColumn);
+  const board = updateBoard({
+    word,
+    state,
+    modify: ({ cell, letter, solution, restInRow, restInColumn }) => {
+      const isAlreadyGuessed = cell.letter;
+      if (isAlreadyGuessed) {
+        return cell;
+      }
 
-  useGameStore.setState(() => {
-    // const board = board.map
+      const isJustGuessed = letter === solution;
+      const isWrongPosition =
+        !isJustGuessed &&
+        restInRow.includes(letter) &&
+        restInColumn.includes(letter);
 
-    // getBoardPosition(row, column)
-    // const board = state;
-
-    // board
-    return {};
+      return {
+        ...cell,
+        letter: isJustGuessed ? letter : "",
+        incorrectPositionLetters: isWrongPosition
+          ? Array.from(new Set([...cell.incorrectPositionLetters, letter]))
+          : cell.incorrectPositionLetters,
+        incorrectLetters: !isJustGuessed
+          ? Array.from(new Set([...cell.incorrectLetters, letter]))
+          : cell.incorrectLetters,
+      };
+    },
   });
+
+  useGameStore.setState({
+    board,
+    guesses: [...state.guesses, word],
+  });
+
+  return true;
 };
 
 export default useGameStore;

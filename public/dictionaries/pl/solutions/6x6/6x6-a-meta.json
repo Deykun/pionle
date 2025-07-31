@@ -5,42 +5,47 @@
   },
   "words": {
     "passed": 266792,
-    "usedForRows": 6000,
-    "usedForColumns": 6000
+    "usedForRows": 8000,
+    "usedForColumns": 15000
   },
   "boardStartingWith": "a",
   "boards": {
-    "all": 1,
+    "all": 13,
     "allWordsUnique": 0,
-    "allWordsMirrored": 1,
+    "allWordsMirrored": 13,
     "someWordsDuplicated": 0
   },
-  "durationInSeconds": 277,
+  "durationInSeconds": 2893,
   "timePerRow": [
     {
       "row": 2,
-      "durationInSeconds": 1,
-      "boards": 13725
+      "durationInSeconds": 0,
+      "boards": 64700,
+      "combinations": 517600000
     },
     {
       "row": 3,
-      "durationInSeconds": 129,
-      "boards": 11374
+      "durationInSeconds": 300,
+      "boards": 447856,
+      "combinations": 3582848000
     },
     {
       "row": 4,
-      "durationInSeconds": 146,
-      "boards": 30
+      "durationInSeconds": 2535,
+      "boards": 8597,
+      "combinations": 68776000
     },
     {
       "row": 5,
-      "durationInSeconds": 0,
-      "boards": 1
+      "durationInSeconds": 56,
+      "boards": 29,
+      "combinations": 232000
     },
     {
       "row": 6,
       "durationInSeconds": 0,
-      "boards": 1
+      "boards": 13,
+      "combinations": 104000
     }
   ]
 }
