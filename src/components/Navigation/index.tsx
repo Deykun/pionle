@@ -4,19 +4,31 @@ import { Link, useLocation } from "wouter";
 
 const Navigation = () => {
   const [path] = useLocation();
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
 
   return (
-    <header className="flex justify-between border border-t-0 border-outline px-3 py-1 rounded-b-lg">
+    <header className="flex justify-between items-center border border-t-0 border-outline px-3 py-1 rounded-b-lg">
       <button>🛟</button>
+      <div className="relative px-2">
+        <Link
+          to={`/pionle/${i18n.language}`}
+          className="text-[28px] font-[800] uppercase tracking-wider"
+        >
+          PIONLE
+        </Link>
+        <Link
+          to={`/pionle/${i18n.language === "pl" ? "en" : "pl"}`}
+          className="absolute top-1/2 right-0 translate-x-1/1 -translate-y-1/2"
+        >
+          {i18n.language}
+        </Link>
+      </div>
       <Link
-        to={`/pionle/${path.includes("pl") ? "en" : "pl"}`}
-        className="text-[28px] font-[800] uppercase tracking-wider"
+        to={`/pionle/${i18n.language}/${t("route.settings")}`}
+        className="leading-none"
       >
-        PIONLE
-        <small>{i18n.language}</small>
+        🛠️
       </Link>
-      <button>🛠️</button>
     </header>
   );
 };
