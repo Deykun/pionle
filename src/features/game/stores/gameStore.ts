@@ -40,6 +40,7 @@ export type GameKey = "" | `${Lang}-${GameMode}`;
 
 export type GameStoreState = {
   key: GameKey;
+  keyBeingLoaded: GameKey;
   byKey: {
     [key in GameKey]?: Game;
   };
@@ -96,6 +97,7 @@ export const useGameStore = create<GameStoreState>()(
         () =>
           ({
             key: `${i18next.language as Lang}-daily`,
+            keyBeingLoaded: "",
             byKey: {},
           } satisfies GameStoreState),
         { name: "gameStore" }
@@ -104,7 +106,7 @@ export const useGameStore = create<GameStoreState>()(
         name: "game-store",
         // The key is skipped, it is read from the URL
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        partialize: ({ key, ...state }) => state,
+        partialize: ({ key, keyBeingLoaded, ...state }) => state,
       }
     )
   )
@@ -127,6 +129,11 @@ const fetchGameIfNeeded = () => {
   const key = state.key;
 
   if (!key || state.byKey[key]) {
+    return;
+  }
+
+  const isAlreadyFetching = key === state.keyBeingLoaded;
+  if (isAlreadyFetching) {
     return;
   }
 
