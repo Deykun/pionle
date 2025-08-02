@@ -4,10 +4,10 @@ import { pickBoards } from "./process/picker";
 pickBoards({
   lang: "pl",
   size: {
-    rows: 5,
-    columns: 5,
+    rows: 6,
+    columns: 6,
   },
   words: popularWords,
-  bannedWords: [],
-  limitToXMostPopularWords: 10000,
+  bannedWords: ["amanem", "edenem", "iwanem"],
+  limitToXMostPopularWords: 40000,
 });
