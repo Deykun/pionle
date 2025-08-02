@@ -1,10 +1,12 @@
+import i18next from "i18next";
 import { create } from "zustand";
-import { devtools } from "zustand/middleware";
+import { devtools, persist, subscribeWithSelector } from "zustand/middleware";
 import {
   getBoardPosition,
   updateBoard,
   type BoardPosition,
 } from "../utils/position";
+import type { Lang } from "@/config/types";
 
 type Board = {
   [position: BoardPosition]: {
@@ -22,7 +24,7 @@ export type GuessBoard = Board & {
   [position: BoardPosition]: GuessBoardCell;
 };
 
-export type GameStoreState = {
+export type Game = {
   size: {
     rows: number;
     columns: number;
@@ -30,6 +32,17 @@ export type GameStoreState = {
   board: GuessBoard;
   solution: Board;
   guesses: string[];
+};
+
+export type GameMode = "daily" | "practice";
+
+export type GameKey = "" | `${Lang}-${GameMode}`;
+
+export type GameStoreState = {
+  key: GameKey;
+  byKey: {
+    [key in GameKey]?: Game;
+  };
 };
 
 const getEmptyStateForGrid = (rows: number, columns: number) => {
@@ -56,10 +69,10 @@ const getEmptyStateForGrid = (rows: number, columns: number) => {
 
 const getFakeSolution = (rows: number, columns: number) => {
   const source = [
-    ["c", "z", "o", "ł", "g"],
-    ["z", "a", "p", "a", "l"],
-    ["a", "t", "o", "m", "u"],
-    ["s", "e", "n", "a", "t"],
+    ["g", "ł", "o", "w", "a"],
+    ["r", "y", "b", "o", "m"],
+    ["o", "k", "o", "ł", "o"],
+    ["b", "a", "z", "a", "r"],
     ["u", "m", "y", "ł", "a"],
   ];
 
@@ -77,55 +90,113 @@ const getFakeSolution = (rows: number, columns: number) => {
 };
 
 export const useGameStore = create<GameStoreState>()(
-  devtools(
-    () =>
-      ({
-        ...getEmptyStateForGrid(5, 5),
-        solution: getFakeSolution(5, 5),
-        guesses: [],
-      } satisfies GameStoreState),
-    { name: "gameStore" }
+  subscribeWithSelector(
+    persist(
+      devtools(
+        () =>
+          ({
+            key: `${i18next.language as Lang}-daily`,
+            byKey: {},
+          } satisfies GameStoreState),
+        { name: "gameStore" }
+      ),
+      {
+        name: "game-store",
+        // The key is skipped, it is read from the URL
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        partialize: ({ key, ...state }) => state,
+      }
+    )
   )
 );
 
+i18next.on("languageChanged", (language) => {
+  const key = `${language as Lang}-daily`;
+
+  const didLanguageChanged = useGameStore.getState().key !== key;
+
+  if (didLanguageChanged) {
+    useGameStore.setState({
+      key: `${language as Lang}-daily`,
+    });
+  }
+});
+
+const fetchGameIfNeeded = () => {
+  const state = useGameStore.getState();
+  const key = state.key;
+
+  if (!key || state.byKey[key]) {
+    return;
+  }
+
+  useGameStore.setState((state) => ({
+    ...state,
+    byKey: {
+      ...state.byKey,
+      [key]: {
+        ...getEmptyStateForGrid(5, 5),
+        solution: getFakeSolution(5, 5),
+        guesses: [],
+      },
+    },
+  }));
+};
+
+fetchGameIfNeeded();
+
+useGameStore.subscribe((state) => state.key, fetchGameIfNeeded);
+
 export const submitWord = async (word: string) => {
   const state = useGameStore.getState();
-  if (word.length !== state.size.columns) {
+
+  const key = state.key;
+  const game = state.byKey[key];
+  if (!key || !game) {
+    return false;
+  }
+
+  if (word.length !== game.size.columns) {
     // alert("Too short");
     return false;
   }
 
   const board = updateBoard({
     word,
-    state,
-    modify: ({ cell, letter, solution, restInRow, restInColumn }) => {
+    game,
+    modify: ({ cell, letter, solution, restInRow, typedInRowButIncorrect }) => {
       const isAlreadyGuessed = cell.letter;
       if (isAlreadyGuessed) {
         return cell;
       }
 
       const isJustGuessed = letter === solution;
-      const isWrongPosition =
-        !isJustGuessed &&
-        restInRow.includes(letter) &&
-        restInColumn.includes(letter);
+      const isGuessed = isJustGuessed || cell.letter;
+      const isWrongPosition = !isGuessed && restInRow.includes(letter);
 
       return {
         ...cell,
-        letter: isJustGuessed ? letter : "",
+        letter: isJustGuessed ? letter : cell.letter,
         incorrectPositionLetters: isWrongPosition
           ? Array.from(new Set([...cell.incorrectPositionLetters, letter]))
           : cell.incorrectPositionLetters,
-        incorrectLetters: !isJustGuessed
-          ? Array.from(new Set([...cell.incorrectLetters, letter]))
-          : cell.incorrectLetters,
+        incorrectLetters: Array.from(
+          new Set([...cell.incorrectLetters, ...typedInRowButIncorrect])
+        ),
       };
     },
   });
 
   useGameStore.setState({
-    board,
-    guesses: [...state.guesses, word],
+    ...state,
+    byKey: {
+      ...state.byKey,
+      [key]: {
+        ...state.byKey[key],
+        board,
+        guesses: [...game.guesses, word],
+      },
+    },
   });
 
   return true;

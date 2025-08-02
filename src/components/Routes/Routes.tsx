@@ -1,0 +1,50 @@
+import { useEffect } from "react";
+import { Route, Switch, useLocation } from "wouter";
+import { useTranslation } from "react-i18next";
+
+import { languages } from "@/locales";
+
+import PageGame from "@/pages/PageGame";
+import PageSettings from "@/pages/PageSettings";
+
+const Routes = () => {
+  const [path] = useLocation();
+  const { t, i18n } = useTranslation();
+
+  useEffect(() => {
+    if (path.includes("/pl")) {
+      if (i18n.language !== "pl") {
+        i18n.changeLanguage("pl");
+      }
+    } else {
+      if (i18n.language !== "en") {
+        i18n.changeLanguage("en");
+      }
+    }
+  }, [i18n, path]);
+
+  useEffect(() => {
+    if (i18n.language !== document.documentElement?.lang) {
+      document.documentElement.lang = i18n.language;
+      document.title = t("seo.pageTitle");
+    }
+  }, [i18n.language, t]);
+
+  return (
+    <>
+      <Switch>
+        {languages.map((lang) => (
+          <>
+            <Route path={`/pionle/${lang}`} component={PageGame} />
+            <Route
+              path={`/pionle/${lang}/${t("route.settings", { lng: lang })}`}
+              component={PageSettings}
+            />
+          </>
+        ))}
+      </Switch>
+    </>
+  );
+};
+
+export default Routes;

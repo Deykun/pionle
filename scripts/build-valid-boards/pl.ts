@@ -9,14 +9,14 @@ const size = {
   columns: 5,
 };
 
-const boardStartingWith = "g";
+const boardStartingWith = "z";
 
 const { boardsByType, meta, promisingBoards } = findBoards({
   size,
   words: popularWords,
   boardStartingWith,
-  horizontalWordsLimit: 10000,
-  verticalWordsLimit: 14000,
+  horizontalWordsLimit: 8000,
+  verticalWordsLimit: 12000,
 });
 
 const solutionDir = `${lang}/solutions/${size.rows}x${size.columns}`;

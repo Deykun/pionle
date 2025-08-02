@@ -1,5 +1,5 @@
 import { cn } from "@/utils/tailwind";
-import KeyCap from "../KeyCap";
+import KeyCap from "../KeyCap/KeyCap";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
 import useKeyboardStore from "../../stores/keyboardStore";
 

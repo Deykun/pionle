@@ -1,15 +1,11 @@
-import Header from "@/components/header";
-import Keyboard from "@/features/keyboard/components/Keyboard";
-import Board from "@/features/game/components/Board";
+import Navigation from "@/components/Navigation/Navigation";
+import Routes from "@/components/Routes/Routes";
 
 const App = () => {
   return (
     <div className="w-[500px] max-w-full mx-auto">
-      <Header />
-      <br />
-      <br />
-      <Board />
-      <Keyboard />
+      <Navigation />
+      <Routes />
     </div>
   );
 };

@@ -1,6 +1,7 @@
 import chalk from "chalk";
 
 import { formatDuration, timerStart, timerStatus } from "../../utils/time";
+import { removeDiacritics } from "../../../src/utils/words";
 import { formatLargeNumber } from "../../../src/utils/format";
 
 export type FinderBoard = string[][];
@@ -224,9 +225,14 @@ export const findBoards = ({
 
   buildExistingStartsIndex(verticalWords);
 
+  const boardStartingWithForFilter = removeDiacritics(boardStartingWith);
+
   let validPartialBoards: FinderBoard[] = horizontalWords
     .filter((word) => {
-      return word.startsWith(boardStartingWith);
+      return (
+        boardStartingWith === "" ||
+        removeDiacritics(word).startsWith(boardStartingWithForFilter)
+      );
     })
     .map((word) =>
       getBoardWithWordInRow({
