@@ -1,4 +1,9 @@
 import chalk from "chalk";
+import {
+  existsSync,
+  mkdirSync,
+  writeFileSync,
+} from "node:fs";
 import { formatLargeNumber } from "../../../src/utils/format";
 import { timerStart } from "../../utils/time";
 import {
@@ -9,6 +14,7 @@ import { getBoardsWithPopularWords } from "./steps/get-boards-with-popular-words
 
 export type PickBoardParams = GetFilesParams & {
   words: string[];
+  bannedWords: string[],
   limitToXMostPopularWords: number;
 };
 
@@ -16,16 +22,10 @@ export const pickBoards = ({
   lang,
   size,
   words,
+  bannedWords,
   limitToXMostPopularWords,
 }: PickBoardParams) => {
   timerStart({ key: "pickBoards" });
-
-  const horizontalWords = words
-    .filter((word) => word.length === size.columns)
-    .slice(0, limitToXMostPopularWords || words.length);
-  const verticalWords = words
-    .filter((word) => word.length === size.rows)
-    .slice(0, limitToXMostPopularWords || words.length);
 
   const boards = getBoardsFromFiles({
     lang,
@@ -34,15 +34,36 @@ export const pickBoards = ({
 
   console.log(`Read ${chalk.green(formatLargeNumber(boards.length))} boards.`);
 
+  const horizontalWords = words
+    .filter((word) => word.length === size.columns)
+    .slice(0, limitToXMostPopularWords || words.length);
+  const verticalWords = words
+    .filter((word) => word.length === size.rows)
+    .slice(0, limitToXMostPopularWords || words.length);
+
   const boardsWithPopularWords = getBoardsWithPopularWords({
     boards,
     horizontalWords,
     verticalWords,
+    bannedWords,
   });
 
   console.log(
     `Number of boards ${chalk.green(
       formatLargeNumber(boardsWithPopularWords.length)
     )} after rejecting unpopular words.`
+  );
+
+  const winningDir = `${lang}/winning/${size.rows}x${size.columns}`;
+
+  if (!existsSync(`./public/dictionaries/${winningDir}`)) {
+    mkdirSync(`./public/dictionaries/${winningDir}`, {
+      recursive: true,
+    });
+  }
+
+  writeFileSync(
+    `./public/dictionaries/${winningDir}/${size.rows}x${size.columns}.json`,
+    JSON.stringify(boardsWithPopularWords, undefined, 2)
   );
 };

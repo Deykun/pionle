@@ -8,5 +8,6 @@ pickBoards({
     columns: 5,
   },
   words: popularWords,
+  bannedWords: [],
   limitToXMostPopularWords: 10000,
 });

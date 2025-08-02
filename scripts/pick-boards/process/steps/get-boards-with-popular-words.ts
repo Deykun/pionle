@@ -7,12 +7,14 @@ export type GetBoardWithPopularWordsParams = {
   boards: FinderBoard[];
   horizontalWords: string[];
   verticalWords: string[];
+  bannedWords: string[];
 };
 
 export const getBoardsWithPopularWords = ({
   boards,
   horizontalWords,
   verticalWords,
+  bannedWords,
 }: GetBoardWithPopularWordsParams): FinderBoard[] => {
   timerStart({ key: "pickingPopular" });
 
@@ -26,8 +28,7 @@ export const getBoardsWithPopularWords = ({
         key: "pickBoards",
       });
       console.log(
-        "\n",
-        `${chalk.red(progressPercent)}% - checking the board - ${chalk.blue(
+        `\n${chalk.red(progressPercent)}% - checking the board - ${chalk.blue(
           formatLargeNumber(boardIndex)
         )} out of ${chalk.blue(formatLargeNumber(boards.length))} completed.`,
         timeLeftText
@@ -38,10 +39,21 @@ export const getBoardsWithPopularWords = ({
       );
     }
 
-    const isRowBoardMissing = board.some(
-      (row) => !horizontalWords.includes(row.join(""))
-    );
-    if (isRowBoardMissing) {
+    const areVerticalWordsValid = board.every((row) => {
+      const wordCreatedHorizontally = row.join("");
+
+      if (!horizontalWords.includes(wordCreatedHorizontally)) {
+        return false;
+      }
+
+      if (bannedWords.includes(wordCreatedHorizontally)) {
+        return false;
+      }
+
+      return true;
+    });
+
+    if (!areVerticalWordsValid) {
       return false;
     }
 
@@ -49,6 +61,10 @@ export const getBoardsWithPopularWords = ({
       const wordCreatedVertically = board.map((row) => row[column]).join("");
 
       if (!verticalWords.includes(wordCreatedVertically)) {
+        return false;
+      }
+
+      if (bannedWords.includes(wordCreatedVertically)) {
         return false;
       }
     }
