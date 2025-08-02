@@ -1,5 +1,5 @@
 import type {
-  GameStoreState,
+  Game,
   GuessBoard,
   GuessBoardCell,
 } from "../stores/gameStore";
@@ -18,22 +18,23 @@ type SolutionCellByIndex = {
 
 type UpdateBoardParams = {
   word: string;
-  state: GameStoreState;
+  game: Game;
   modify: (params: {
     cell: GuessBoardCell;
     letter: string;
     solution: string;
     restInRow: string[];
+    typedInRowButIncorrect: string[];
     restInColumn: string[];
   }) => GuessBoardCell;
 };
 
 export const updateBoard = ({
   word,
-  state,
+  game,
   modify,
 }: UpdateBoardParams): GuessBoard => {
-  const { size, board, solution } = state;
+  const { size, board, solution } = game;
   const solutionRowByIndex: SolutionCellByIndex = {};
   const solutionColumnByIndex: SolutionCellByIndex = {};
 
@@ -58,6 +59,8 @@ export const updateBoard = ({
 
   const newBoard: GuessBoard = {};
 
+  const wordLetters = word.split("");
+
   for (let row = 0; row < size.rows; row++) {
     for (let column = 0; column < size.columns; column++) {
       const restInRow = solutionRowByIndex[row].filter(
@@ -66,6 +69,9 @@ export const updateBoard = ({
       const restInColumn = solutionColumnByIndex[column].filter(
         (_, rowInColumn) => rowInColumn !== row
       );
+      const typedInRowButIncorrect = wordLetters.filter(
+        (letter) => !solutionRowByIndex[row].includes(letter)
+      );
 
       newBoard[getBoardPosition(row, column)] = modify({
         cell: board[getBoardPosition(row, column)],
@@ -73,6 +79,7 @@ export const updateBoard = ({
         solution: solution[getBoardPosition(row, column)].letter,
         restInRow,
         restInColumn,
+        typedInRowButIncorrect,
       });
     }
   }

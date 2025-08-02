@@ -8,6 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "build-en": "tsx scripts/build-dictionary/en.ts",
+    "build-en:boards": "tsx scripts/build-valid-boards/en.ts",
     "build-pl": "tsx scripts/build-dictionary/pl.ts",
     "build-pl:boards": "tsx scripts/build-valid-boards/pl.ts"
   },

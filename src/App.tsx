@@ -1,5 +1,5 @@
-import Navigation from "@/components/Navigation";
-import Routes from "@/components/Routes";
+import Navigation from "@/components/Navigation/Navigation";
+import Routes from "@/components/Routes/Routes";
 
 const App = () => {
   return (

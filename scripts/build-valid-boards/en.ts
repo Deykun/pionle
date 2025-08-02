@@ -1,0 +1,70 @@
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import popularWords from "../../public/dictionaries/en/popular/index.json";
+import { findBoards } from "./utils/finder";
+
+const lang = "en";
+
+const size = {
+  rows: 6,
+  columns: 6,
+};
+
+const boardStartingWith = "a";
+
+const { boardsByType, meta, promisingBoards } = findBoards({
+  size,
+  words: popularWords,
+  boardStartingWith,
+  horizontalWordsLimit: 5000,
+  verticalWordsLimit: 5000,
+});
+
+const solutionDir = `${lang}/solutions/${size.rows}x${size.columns}`;
+const promisingDir = `${lang}/solutions-seeds/${size.rows}x${size.columns}`;
+
+if (!existsSync(`./public/dictionaries/${solutionDir}`)) {
+  mkdirSync(`./public/dictionaries/${solutionDir}`, {
+    recursive: true,
+  });
+}
+
+if (!existsSync(`./public/dictionaries/${promisingDir}`)) {
+  mkdirSync(`./public/dictionaries/${promisingDir}`, {
+    recursive: true,
+  });
+}
+
+const fileAffix = boardStartingWith ? `-${boardStartingWith}` : "";
+
+if (boardsByType.allWordsUnique.length > 0) {
+  writeFileSync(
+    `./public/dictionaries/${solutionDir}/${size.rows}x${size.columns}${fileAffix}-uniq.json`,
+    JSON.stringify(boardsByType.allWordsUnique, undefined, 2)
+  );
+}
+
+if (boardsByType.allWordsMirrored.length > 0) {
+  writeFileSync(
+    `./public/dictionaries/${solutionDir}/${size.rows}x${size.columns}${fileAffix}-mirrored.json`,
+    JSON.stringify(boardsByType.allWordsMirrored, undefined, 2)
+  );
+}
+
+if (boardsByType.someWordsDuplicated.length > 0) {
+  writeFileSync(
+    `./public/dictionaries/${solutionDir}/${size.rows}x${size.columns}${fileAffix}-duplicated.json`,
+    JSON.stringify(boardsByType.someWordsDuplicated, undefined, 2)
+  );
+}
+
+writeFileSync(
+  `./public/dictionaries/${solutionDir}/${size.rows}x${size.columns}${fileAffix}-meta.json`,
+  JSON.stringify(meta, undefined, 2)
+);
+
+if (size.rows > 5 || size.columns > 5) {
+  writeFileSync(
+    `./public/dictionaries/${promisingDir}/${size.rows}x${size.columns}${fileAffix}-seed.json`,
+    JSON.stringify(promisingBoards, undefined, 2)
+  );
+}

@@ -25,9 +25,8 @@ export const useKeyboardStore = create<KeyboardStoreState>()(
 );
 
 export const type = (keyCap: string) => {
-  const {
-    size: { columns: wordLength },
-  } = useGameStore.getState();
+  const gameState = useGameStore.getState();
+  const wordLength = gameState.byKey[gameState.key]?.size.columns || 0;
 
   if (keyCap === "enter") {
     const { typed } = useKeyboardStore.getState();
