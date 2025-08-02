@@ -12,8 +12,6 @@ const Routes = () => {
   const { t, i18n } = useTranslation();
 
   useEffect(() => {
-    console.log(path);
-    console.log(i18n.language);
     if (path.includes("/pl")) {
       if (i18n.language !== "pl") {
         i18n.changeLanguage("pl");

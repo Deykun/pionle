@@ -126,13 +126,9 @@ const fetchGameIfNeeded = () => {
   const state = useGameStore.getState();
   const key = state.key;
 
-  console.log("DD", state, key);
-
   if (!key || state.byKey[key]) {
     return;
   }
-
-  console.log("set");
 
   useGameStore.setState((state) => ({
     ...state,
