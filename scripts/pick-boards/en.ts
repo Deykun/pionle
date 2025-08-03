@@ -1,5 +1,5 @@
 import popularWords from "../../public/dictionaries/en/popular/index.json";
-import { pickBoards } from "./process/picker";
+import { pickBoards } from "./process";
 
 pickBoards({
   lang: "en",
@@ -9,5 +9,6 @@ pickBoards({
   },
   words: popularWords,
   bannedWords: ["aaron", "agnes", "delhi", "malta", "eliot", "becky", "silas"],
+  profanityWords: ['fucks'],
   limitToXMostPopularWords: 3000,
 });

@@ -2,6 +2,7 @@ import chalk from "chalk";
 import type { FinderBoard } from "../../../find-boards/utils/finder";
 import { formatLargeNumber } from "../../../../src/utils/format";
 import { timerStart, timerStatus } from "../../../utils/time";
+import { getIsWordMatching } from "../utils/get-is-word-matching";
 
 export type GetBoardWithPopularWordsParams = {
   boards: FinderBoard[];
@@ -46,7 +47,7 @@ export const getBoardsWithPopularWords = ({
         return false;
       }
 
-      if (bannedWords.includes(wordCreatedHorizontally)) {
+      if (getIsWordMatching(bannedWords, wordCreatedHorizontally)) {
         return false;
       }
 
@@ -64,7 +65,7 @@ export const getBoardsWithPopularWords = ({
         return false;
       }
 
-      if (bannedWords.includes(wordCreatedVertically)) {
+      if (getIsWordMatching(bannedWords, wordCreatedVertically)) {
         return false;
       }
     }
