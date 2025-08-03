@@ -1,25 +1,42 @@
+import React from "react";
 import { cn } from "@/utils/tailwind";
 import useKeyboardStore, { type } from "../../stores/keyboardStore";
+
+import IconSend from "@/components/Icons/IconSend";
+import IconRemove from "@/components/Icons/IconRemove";
 
 type Props = {
   character: string;
 };
 
+const IconByCharacter: {
+  [character: string]: (props: { className: string }) => React.JSX.Element;
+} = {
+  backspace: IconRemove,
+  enter: IconSend,
+};
+
 const KeyCap = ({ character }: Props) => {
   const isActive = useKeyboardStore((state) => state.active === character);
+
+  const CharacterIcon = IconByCharacter[character];
 
   return (
     <button
       className={cn(
-        "py-1 px-3 border border-outline rounded-md uppercase duration-100",
-        "uppercase font-semibold active:scale-[0.8]",
+        "py-2 px-1 min-w-[8%] border border-outline rounded-md uppercase duration-100",
+        "uppercase text-center font-semibold active:scale-[0.8]",
+        "cursor-pointer inline-flex justify-center",
         {
-          "scale-[0.8]": isActive,
+          "scale-[0.9]": isActive,
+          "min-w-[10%] bg-red-400 text-white border-red-500": character === "backspace",
+          "min-w-[10%] bg-blue-400 text-white border-blue-500": character === "enter",
         }
       )}
       onClick={() => type(character)}
     >
-      {character}
+      {CharacterIcon && <CharacterIcon className="size-6" />}
+      {!CharacterIcon && character}
     </button>
   );
 };

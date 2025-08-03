@@ -9,9 +9,11 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "build-en": "tsx scripts/build-dictionary/en.ts",
-    "build-en:boards": "tsx scripts/build-valid-boards/en.ts",
+    "find-en": "tsx scripts/find-boards/en.ts",
+    "pick-en": "tsx scripts/pick-boards/en.ts",
     "build-pl": "tsx scripts/build-dictionary/pl.ts",
-    "build-pl:boards": "tsx scripts/build-valid-boards/pl.ts"
+    "find-pl": "tsx scripts/find-boards/pl.ts",
+    "pick-pl": "tsx scripts/pick-boards/pl.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.10",

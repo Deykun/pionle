@@ -11,9 +11,6 @@ type Props = {
 };
 
 const EMPTY_ARRAY: string[] = [];
-export const BoardCell1 = ({ row, column }: Props) => {
-  return <span>ss</span>;
-};
 
 export const BoardCell = ({ row, column }: Props) => {
   const guessedLetter = useGameStore(
@@ -94,11 +91,11 @@ export const BoardCell = ({ row, column }: Props) => {
         <span
           className={cn(
             "absolute bottom-0.25 right-1",
-            "font-bold text-yellow-500 text-nowrap",
+            "font-semibold text-yellow-600 text-nowrap",
             "text-[8px] leading-none tracking-wider duration-300",
             "flex items-center gap-0.5",
             {
-              "text-green-800": type === "guessed",
+              "text-yellow-300 tracking-tight": type === "guessed",
               "text-gray-300 tracking-tight": type === "regular",
               "text-gray-500": ["position", "wrong"].includes(type),
             }

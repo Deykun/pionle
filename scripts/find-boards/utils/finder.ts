@@ -3,8 +3,7 @@ import chalk from "chalk";
 import { formatDuration, timerStart, timerStatus } from "../../utils/time";
 import { removeDiacritics } from "../../../src/utils/words";
 import { formatLargeNumber } from "../../../src/utils/format";
-
-export type FinderBoard = string[][];
+import type { FinderBoard } from "@/features/game/stores/api/fetchGame";
 
 export type FinderMeta = {
   size: {
@@ -75,7 +74,7 @@ const hasWordStartingWithCache: {
 } = {};
 
 const buildExistingStartsIndex = (verticalWords: string[]) => {
-  verticalWords.forEach((word, index) => {
+  verticalWords.forEach((word) => {
     existingStartsCache[0].add(word.slice(0, 1));
     existingStartsCache[1].add(word.slice(0, 2));
     existingStartsCache[2].add(word.slice(0, 3));
@@ -85,14 +84,6 @@ const buildExistingStartsIndex = (verticalWords: string[]) => {
     existingStartsCache[6].add(word.slice(0, 7));
     existingStartsCache[7].add(word.slice(0, 8));
     existingStartsCache[8].add(word.slice(0, 9));
-
-    if (index % 5000 === 0) {
-      console.log(
-        `${chalk.red(
-          ((index / verticalWords.length) * 100).toFixed(1)
-        )}% - building index`
-      );
-    }
   });
 };
 
