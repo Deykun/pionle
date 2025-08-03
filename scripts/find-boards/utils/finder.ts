@@ -3,8 +3,7 @@ import chalk from "chalk";
 import { formatDuration, timerStart, timerStatus } from "../../utils/time";
 import { removeDiacritics } from "../../../src/utils/words";
 import { formatLargeNumber } from "../../../src/utils/format";
-
-export type FinderBoard = string[][];
+import type { FinderBoard } from "@/features/game/stores/api/fetchGame";
 
 export type FinderMeta = {
   size: {

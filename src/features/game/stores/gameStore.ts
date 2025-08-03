@@ -7,8 +7,9 @@ import {
   type BoardPosition,
 } from "../utils/position";
 import type { Lang } from "@/config/types";
+import { fetchGame } from "./api/fetchGame";
 
-type Board = {
+export type Board = {
   [position: BoardPosition]: {
     letter: string;
   };
@@ -46,50 +47,6 @@ export type GameStoreState = {
   };
 };
 
-const getEmptyStateForGrid = (rows: number, columns: number) => {
-  const board: GuessBoard = {};
-
-  for (let row = 0; row < rows; row++) {
-    for (let column = 0; column < columns; column++) {
-      board[getBoardPosition(row, column)] = {
-        letter: "",
-        incorrectPositionLetters: [],
-        incorrectLetters: [],
-      };
-    }
-  }
-
-  return {
-    size: {
-      rows,
-      columns,
-    },
-    board,
-  };
-};
-
-const getFakeSolution = (rows: number, columns: number) => {
-  const source = [
-    ["g", "ł", "o", "w", "a"],
-    ["r", "y", "b", "o", "m"],
-    ["o", "k", "o", "ł", "o"],
-    ["b", "a", "z", "a", "r"],
-    ["u", "m", "y", "ł", "a"],
-  ];
-
-  const board: Board = {};
-
-  for (let row = 0; row < rows; row++) {
-    for (let column = 0; column < columns; column++) {
-      board[getBoardPosition(row, column)] = {
-        letter: source[row][column],
-      };
-    }
-  }
-
-  return board;
-};
-
 export const useGameStore = create<GameStoreState>()(
   subscribeWithSelector(
     persist(
@@ -124,7 +81,7 @@ i18next.on("languageChanged", (language) => {
   }
 });
 
-const fetchGameIfNeeded = () => {
+const fetchGameIfNeeded = async () => {
   const state = useGameStore.getState();
   const key = state.key;
 
@@ -137,15 +94,20 @@ const fetchGameIfNeeded = () => {
     return;
   }
 
+  useGameStore.setState({
+    keyBeingLoaded: key,
+  });
+
+  const game = await fetchGame({
+    lang: i18next.language as Lang,
+    size: { rows: 5, columns: 5 },
+  });
+
   useGameStore.setState((state) => ({
     ...state,
     byKey: {
       ...state.byKey,
-      [key]: {
-        ...getEmptyStateForGrid(5, 5),
-        solution: getFakeSolution(5, 5),
-        guesses: [],
-      },
+      [key]: game,
     },
   }));
 };
