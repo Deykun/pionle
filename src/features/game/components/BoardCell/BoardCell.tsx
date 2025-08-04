@@ -54,19 +54,14 @@ export const BoardCell = ({ row, column }: Props) => {
   return (
     <span
       key={`${column}-${row}`}
-      data-type={type}
-      data-incorrect={incorrectLetters.join(", ")}
       className={cn(
-        "size-14 rounded-sm group",
+        "size-14 rounded-lg group",
         "text-center uppercase font-bold",
-        "relative border-1",
+        "relative border-2",
         "text-white leading-14",
         {
-          "bg-green text-white border-green-800": type === "guessed",
-          "bg-gray-100 text-gray-300 border-gray-100": [
-            "wrong",
-            "position",
-          ].includes(type),
+          "text-correct-contrast border-correct": type === "guessed",
+          "text-gray-300 border-gray-100": ["wrong", "position"].includes(type),
           "bg-transparent text-black border-gray-200": [
             "regular",
             "empty",
@@ -76,26 +71,38 @@ export const BoardCell = ({ row, column }: Props) => {
     >
       <span
         className={cn(
-          "text-md opacity-100",
+          "absolute top-1/2 left-1/2 -translate-1/2",
+          "size-full rounded-md",
+          "bg-transparent scale-25 duration-300",
+          {
+            "scale-100 bg-correct": type === "guessed",
+            "scale-100 bg-gray-100": ["wrong", "position"].includes(type),
+          }
+        )}
+      ></span>
+      <span
+        className={cn(
+          "relative z-10 inline-flex",
+          "text-md leading-none",
+          "opacity-100",
           "duration-500 transition-opacity",
           {
-            "text-md opacity-0": character.length === 0,
-            "text-lg": type === "guessed",
+            "text-md leading-none opacity-0": character.length === 0,
+            "text-lg leading-none": type === "guessed",
           }
         )}
       >
         {character}
       </span>
-
       {incorrectPositionLetters.length > 0 && (
         <span
           className={cn(
             "absolute bottom-0.25 right-1",
-            "font-semibold text-yellow-600 text-nowrap",
+            "font-semibold text-position-contrast text-nowrap",
             "text-[8px] leading-none tracking-wider duration-300",
             "flex items-center gap-0.5",
             {
-              "text-yellow-300 tracking-tight": type === "guessed",
+              "text-correct-with-position tracking-tight": type === "guessed",
               "text-gray-300 tracking-tight": type === "regular",
               "text-gray-500": ["position", "wrong"].includes(type),
             }

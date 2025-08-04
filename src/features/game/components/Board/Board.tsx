@@ -1,11 +1,11 @@
-import { useTranslation } from "react-i18next";
 import { createArray } from "@/utils/array";
 import useGameStore from "@/features/game/stores/gameStore";
+
 import BoardCell from "../BoardCell/BoardCell";
+import BoardTip from "../BoardTip/BoardTip";
 
 const Board = () => {
   const size = useGameStore((store) => store.byKey[store.key]?.size);
-  const { t } = useTranslation();
 
   if (!size) {
     return <div className="text-center">Loading...</div>;
@@ -13,7 +13,6 @@ const Board = () => {
 
   return (
     <div className="text-center">
-      <div>{t("board")}</div>
       <div
         className={`inline-grid gap-2 p-3`}
         style={{
@@ -31,6 +30,7 @@ const Board = () => {
           ))
         )}
       </div>
+      <BoardTip />
     </div>
   );
 };

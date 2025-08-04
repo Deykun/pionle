@@ -4,11 +4,21 @@ import { pickBoards } from "./process";
 pickBoards({
   lang: "en",
   size: {
-    rows: 5,
-    columns: 5,
+    rows: 4,
+    columns: 4,
   },
   words: popularWords,
-  bannedWords: ["aaron", "agnes", "delhi", "malta", "eliot", "becky", "silas"],
-  profanityWords: ['fucks'],
+  bannedWords: [
+    "aaron",
+    "agnes",
+    "delhi",
+    "malta",
+    "eliot",
+    "becky",
+    "silas",
+    "emma",
+    "eric",
+  ],
+  profanityWords: ["fuck-"],
   limitToXMostPopularWords: 3000,
 });

@@ -4,5 +4,9 @@
   "seo.metaDescription": "Zgaduj słowa w poziomie i pionie w krzyżówce bez czarnych kratek.",
   "seo.openGraphTitle": "PIONLE - gra słowna",
   "seo.openGraphDescription": "Zgaduj słowa w poziomie i pionie w krzyżówce bez czarnych kratek.",
-  "board": "Siatka:"
+  "board.tip.specialCharacters_zero": "Rozwiązanie zawiera <strong class=\"text-red-500\">zero</strong> znaków specjalnych.",
+  "board.tip.specialCharacters_one": "Rozwiązanie zawiera <strong>jeden</strong> znak specjalny.",
+  "board.tip.specialCharacters_few": "Rozwiązanie zawiera <strong>{{count}}</strong> znaki specjalne.",
+  "board.tip.specialCharacters_many": "Rozwiązanie zawiera <strong>{{count}}</strong> znaków specjalnych.",
+  "board.tip.specialCharacters_other": "Rozwiązanie zawiera <strong>{{count}}</strong> znaków specjalnych."
 }

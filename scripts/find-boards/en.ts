@@ -5,18 +5,18 @@ import { findBoards } from "./utils/finder";
 const lang = "en";
 
 const size = {
-  rows: 6,
-  columns: 6,
+  rows: 4,
+  columns: 4,
 };
 
-const boardStartingWith = "b";
+const boardStartingWith = "t";
 
 const { boardsByType, meta, promisingBoards } = findBoards({
   size,
   words: popularWords,
   boardStartingWith,
-  horizontalWordsLimit: 5000,
-  verticalWordsLimit: 5000,
+  horizontalWordsLimit: 1000,
+  verticalWordsLimit: 1000,
 });
 
 const solutionDir = `${lang}/solutions/${size.rows}x${size.columns}`;

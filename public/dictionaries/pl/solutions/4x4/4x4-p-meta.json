@@ -1,0 +1,39 @@
+{
+  "size": {
+    "rows": 4,
+    "columns": 4
+  },
+  "words": {
+    "passed": 266792,
+    "usedForRows": 1500,
+    "usedForColumns": 1500
+  },
+  "boardStartingWith": "p",
+  "boards": {
+    "all": 1798,
+    "allWordsUnique": 228,
+    "allWordsMirrored": 1191,
+    "someWordsDuplicated": 379
+  },
+  "durationInSeconds": 7,
+  "timePerRow": [
+    {
+      "row": 2,
+      "durationInSeconds": 0,
+      "boards": 4549,
+      "combinations": 6823500
+    },
+    {
+      "row": 3,
+      "durationInSeconds": 3,
+      "boards": 5829,
+      "combinations": 8743500
+    },
+    {
+      "row": 4,
+      "durationInSeconds": 3,
+      "boards": 1798,
+      "combinations": 2697000
+    }
+  ]
+}
