@@ -57,15 +57,13 @@ export const BoardCell = ({ row, column }: Props) => {
       className={cn(
         "size-14 rounded-lg group",
         "text-center uppercase font-bold",
-        "relative border-2",
+        "relative border-2 duration-300",
         "text-white leading-14",
         {
           "text-correct-contrast border-correct": type === "guessed",
           "text-gray-300 border-gray-100": ["wrong", "position"].includes(type),
-          "bg-transparent text-black border-gray-200": [
-            "regular",
-            "empty",
-          ].includes(type),
+          "bg-transparent text-black border-gray-200": type === "empty",
+          "bg-transparent text-correct-contrast border-correct-soft": type === 'regular'
         }
       )}
     >
@@ -103,7 +101,7 @@ export const BoardCell = ({ row, column }: Props) => {
             "flex items-center gap-0.5",
             {
               "text-correct-with-position tracking-tight": type === "guessed",
-              "text-gray-300 tracking-tight": type === "regular",
+              "text-correct tracking-tight": type === "regular",
               "text-gray-500": ["position", "wrong"].includes(type),
             }
           )}
