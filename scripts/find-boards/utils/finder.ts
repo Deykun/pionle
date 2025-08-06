@@ -4,6 +4,7 @@ import { formatDuration, timerStart, timerStatus } from "../../utils/time";
 import { removeDiacritics } from "../../../src/utils/words";
 import { formatLargeNumber } from "../../../src/utils/format";
 import type { FinderBoard } from "@/features/game/stores/api/fetchGame";
+import { getBoardWithWordInRow } from "../process/utils/get-board-with-word-in-row";
 
 export type FinderMeta = {
   size: {
@@ -31,21 +32,6 @@ export type FinderMeta = {
   }[];
 };
 
-const cloneBoard = (board: FinderBoard) => {
-  return board.map((row) => row.map((cell) => cell));
-};
-
-const getBoardWithWordInRow = (params: {
-  board: FinderBoard;
-  word: string;
-  row: number;
-}) => {
-  const board = cloneBoard(params.board);
-
-  board[params.row] = params.word.split("");
-
-  return board;
-};
 
 const existingStartsCache: [
   Set<string>,
@@ -249,7 +235,11 @@ export const findBoards = ({
   for (let row = 1; row < size.rows; row++) {
     timerStart({ key: "row" });
 
-    let nextRowPrediction = {
+    const nextRowPrediction: {
+      valid: number;
+      invalid: number;
+      max: number;
+    } = {
       valid: 0,
       invalid: 0,
       max: validPartialBoards.length * horizontalWords.length,
@@ -438,7 +428,10 @@ export const findBoards = ({
       stack.all.push(board);
       if (uniqueWordsCount === uniqBoardWordsCount) {
         stack.allWordsUnique.push(board);
-      } else if (uniqueWordsCount === mirrorBoardWordCount) {
+      } else if (
+        size.rows === size.columns &&
+        uniqueWordsCount === mirrorBoardWordCount
+      ) {
         stack.allWordsMirrored.push(board);
       } else {
         stack.someWordsDuplicated.push(board);
