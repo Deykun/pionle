@@ -11,6 +11,8 @@ import { checkBoardsRow } from "./step/check-boards-row";
 import type { FinderBoard } from "@/features/game/stores/api/fetchGame";
 import { formatLargeNumber } from "@/utils/format";
 import { getMetaInitValue } from "./utils/get-meta-init-value";
+import { divideBoardByNumberOfDuplicates } from "./step/divide-boards-by-number-of-duplicates";
+import { saveBoards } from "./step/save-boards";
 
 export type FindBoardsParams = GetWordsToCheckParams & {
   lang: Lang;
@@ -18,19 +20,12 @@ export type FindBoardsParams = GetWordsToCheckParams & {
   boardStartingWith?: string;
 };
 
-type PromisingBoards = {
+export type PromisingBoards = {
   [row: number]: FinderBoard[];
 };
 
 export const findBoards = (params: FindBoardsParams) => {
-  const {
-    lang,
-    size,
-    words,
-    boardStartingWith = "",
-    horizontalWordsLimit,
-    verticalWordsLimit,
-  } = params;
+  const { lang, size, boardStartingWith = "" } = params;
   timerStart({ key: "findBoards" });
 
   console.log(
@@ -103,4 +98,37 @@ export const findBoards = (params: FindBoardsParams) => {
 
     validPartialBoards = newValidPartialBoards;
   }
+
+  console.log(
+    `Found ${chalk.blue(validPartialBoards.length)} valid ${chalk.green(
+      size.rows
+    )}×${chalk.green(size.columns)} boards.`
+  );
+
+  const boardsByType = divideBoardByNumberOfDuplicates({
+    size,
+    validPartialBoards,
+  });
+
+  meta.boards = {
+    all: boardsByType.all.length,
+    allWordsUnique: boardsByType.allWordsUnique.length,
+    allWordsMirrored: boardsByType.allWordsMirrored.length,
+    someWordsDuplicated: boardsByType.someWordsDuplicated.length,
+  };
+
+  const { timePassedInSeconds } = timerStatus({
+    key: "findBoards",
+  });
+
+  meta.durationInSeconds = timePassedInSeconds;
+
+  saveBoards({
+    lang,
+    size,
+    boardStartingWith,
+    boardsByType,
+    meta,
+    promisingBoards,
+  });
 };

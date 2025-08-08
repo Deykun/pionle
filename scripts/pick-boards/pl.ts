@@ -8,7 +8,7 @@ pickBoards({
     columns: 4,
   },
   words: popularWords,
-  bannedWords: ["amanem", "edenem", "iwanem", "kiss"],
+  bannedWords: ["amanem", "edenem", "iwanem", "kiss", "asura", "cwelu"],
   profanityWords: ["anal-", "kurw-", "-jeb-", "chuj-"],
   limitToXMostPopularWords: 8000,
 });
