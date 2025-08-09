@@ -1,11 +1,9 @@
+import chalk from "chalk";
 import type { FinderBoard } from "@/features/game/stores/api/fetchGame";
 import { formatLargeNumber } from "@/utils/format";
-import { formatDuration, timerStart, timerStatus } from "scripts/utils/time";
-import {
-  getBoardWithWordInRow,
-  getIsVerticalPartValid,
-} from "../utils/get-board-with-word-in-row";
-import chalk from "chalk";
+import { formatDuration, timerStart, timerStatus } from "../../../utils/time";
+import { getBoardWithWordInRow } from "../utils/get-board-with-word-in-row";
+import { getIsVerticalPartValid } from "./build-words-index";
 
 type CheckBoardRowParams = {
   row: number;

@@ -2,4 +2,4 @@
 
 Special thanks to dwyl
 
-- - https://github.com/dwyl/
+- https://github.com/dwyl/

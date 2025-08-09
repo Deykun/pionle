@@ -1,3 +1,5 @@
+import type { FinderBoard } from "@/features/game/stores/api/fetchGame";
+
 const existingStartsCache: Set<string>[] = [];
 
 const hasWordStartingWithCache: {
@@ -13,7 +15,7 @@ export const buildExistingStartsIndex = (verticalWords: string[]) => {
 
   verticalWords.forEach((word) => {
     characters.forEach((_, index) => {
-      existingStartsCache[index].add(word.slice(0, index));
+      existingStartsCache[index].add(word.slice(0, index + 1));
     });
   });
 };
@@ -39,4 +41,26 @@ export const getHasWordsStartingWith = (
   }
 
   return hasWordStartingWith;
+};
+
+export const getIsVerticalPartValid = (params: {
+  board: FinderBoard;
+  verticalWords: string[];
+}) => {
+  for (let column = 0; column < params.board[0].length; column++) {
+    const wordCreatedVertically = params.board
+      .map((row) => row[column])
+      .join("");
+
+    const hasWordStartingWith = getHasWordsStartingWith(
+      wordCreatedVertically,
+      params.verticalWords
+    );
+
+    if (!hasWordStartingWith) {
+      return false;
+    }
+  }
+
+  return true;
 };

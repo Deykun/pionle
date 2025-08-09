@@ -1,6 +1,6 @@
 import type { Lang } from "@/config/types";
 import chalk from "chalk";
-import { timerStart, timerStatus } from "scripts/utils/time";
+import { timerStart, timerStatus } from "../../utils/time";
 import {
   getWordsToCheck,
   type GetWordsToCheckParams,
