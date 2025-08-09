@@ -4,5 +4,9 @@
   "seo.metaDescription": "Guess words horizontally and vertically in a crossword without black squares.",
   "seo.openGraphTitle": "PIONLE - word game",
   "seo.openGraphDescription": "Guess words horizontally and vertically in a crossword without black squares.",
-  "board": "Board:"
+  "board.tip.specialCharacters_zero": "Solution has <strong class=\"text-red-500\">zero</strong> special characters.",
+  "board.tip.specialCharacters_one": "Solution has <strong>one</strong> special character.",
+  "board.tip.specialCharacters_few": "Solution has <strong>{{count}}</strong> special characters.",
+  "board.tip.specialCharacters_many": "Solution has <strong>{{count}}</strong> special characters.",
+  "board.tip.specialCharacters_other": "Solution has <strong>{{count}}</strong> special characters."
 }

@@ -73,6 +73,11 @@ export const fetchGame = async ({
   return {
     ...getEmptyStateForGrid(size.rows, size.columns),
     solution: convertBoardToSolution({ board: randomBoard, size }),
+    guess: {
+      mode: "row",
+      row: "",
+      column: "",
+    },
     guesses: [],
   };
 };

@@ -1,4 +1,4 @@
-export type Lang = 'en' | 'pl';
+export type Lang = "cs" | "en" | "pl";
 
 export type Keyboard = {
   name: string;

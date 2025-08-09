@@ -4,11 +4,11 @@ import { pickBoards } from "./process";
 pickBoards({
   lang: "pl",
   size: {
-    rows: 5,
-    columns: 5,
+    rows: 4,
+    columns: 4,
   },
   words: popularWords,
-  bannedWords: ["amanem", "edenem", "iwanem"],
-  profanityWords: ["anal-", "kurw-", "-jeb-"],
+  bannedWords: ["amanem", "edenem", "iwanem", "kiss", "asura", "cwelu"],
+  profanityWords: ["anal-", "kurw-", "-jeb-", "chuj-"],
   limitToXMostPopularWords: 8000,
 });
