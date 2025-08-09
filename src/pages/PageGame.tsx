@@ -4,8 +4,6 @@ import Board from "@/features/game/components/Board/Board";
 const PageGame = () => {
   return (
     <>
-      <br />
-      <br />
       <Board />
       <Keyboard />
     </>

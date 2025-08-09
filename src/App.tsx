@@ -3,7 +3,7 @@ import Routes from "@/components/Routes/Routes";
 
 const App = () => {
   return (
-    <div className="w-[500px] max-w-full mx-auto">
+    <div className="w-[500px] max-w-full mx-auto flex flex-col gap-3">
       <Navigation />
       <Routes />
     </div>

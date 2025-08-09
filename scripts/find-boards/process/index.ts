@@ -8,7 +8,7 @@ import {
 import { buildExistingStartsIndex } from "./step/build-words-index";
 import { getValidPartialPartialBoards } from "./step/get-valid-partial-boards";
 import { checkBoardsRow } from "./step/check-boards-row";
-import type { FinderBoard } from "@/features/game/stores/api/fetchGame";
+import type { FinderBoard } from "@/features/game/stores/actions/fetchGame";
 import { formatLargeNumber } from "@/utils/format";
 import { getMetaInitValue } from "./utils/get-meta-init-value";
 import { divideBoardByNumberOfDuplicates } from "./step/divide-boards-by-number-of-duplicates";

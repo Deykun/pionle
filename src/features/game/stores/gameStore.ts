@@ -7,7 +7,7 @@ import {
   type BoardPosition,
 } from "../utils/position";
 import type { Lang } from "@/config/types";
-import { fetchGame } from "./api/fetchGame";
+import { fetchGame } from "./actions/fetchGame";
 
 export type Board = {
   [position: BoardPosition]: {
@@ -32,6 +32,11 @@ export type Game = {
   };
   board: GuessBoard;
   solution: Board;
+  guess: {
+    mode: "row" | "column";
+    row: string;
+    column: string;
+  };
   guesses: string[];
 };
 
@@ -161,8 +166,13 @@ export const submitWord = async (word: string) => {
     byKey: {
       ...state.byKey,
       [key]: {
-        ...state.byKey[key],
+        ...game,
         board,
+        guess: {
+          ...game.guess,
+          row: "",
+          column: "",
+        },
         guesses: [...game.guesses, word],
       },
     },

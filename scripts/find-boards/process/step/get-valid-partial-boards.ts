@@ -1,4 +1,4 @@
-import type { FinderBoard } from "@/features/game/stores/api/fetchGame";
+import type { FinderBoard } from "@/features/game/stores/actions/fetchGame";
 import { removeDiacritics } from "@/utils/words";
 import { getBoardWithWordInRow } from "../utils/get-board-with-word-in-row";
 

@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import type { Lang } from "@/config/types";
-import type { FinderBoard } from "@/features/game/stores/api/fetchGame";
+import type { FinderBoard } from "@/features/game/stores/actions/fetchGame";
 
 export type GetFilesParams = {
   lang: Lang;

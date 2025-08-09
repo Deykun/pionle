@@ -29,9 +29,15 @@ export const BoardCell = ({ row, column }: Props) => {
         ?.incorrectLetters || EMPTY_ARRAY
   );
 
-  const typed = useKeyboardStore(
-    (state) => state.typed.slice(column, column + 1) || ""
-  );
+  const typed = useGameStore((store) => {
+    const mode = store?.byKey[store.key]?.guess?.mode;
+
+    if (!mode) {
+      return "";
+    }
+
+    return store?.byKey[store.key]?.guess[mode].slice(column, column + 1) || "";
+  });
 
   const type = useMemo(() => {
     if (guessedLetter) {
@@ -63,7 +69,8 @@ export const BoardCell = ({ row, column }: Props) => {
           "text-correct-contrast border-correct": type === "guessed",
           "text-gray-300 border-gray-100": ["wrong", "position"].includes(type),
           "bg-transparent text-black border-gray-200": type === "empty",
-          "bg-transparent text-correct-contrast border-correct-soft": type === 'regular'
+          "bg-transparent text-correct-contrast border-correct-soft":
+            type === "regular",
         }
       )}
     >
@@ -107,7 +114,21 @@ export const BoardCell = ({ row, column }: Props) => {
           )}
         >
           <IconHorizontalArrows className="size-3 opacity-0 group-hover:opacity-100 duration-300" />
-          <span>{incorrectPositionLetters.sort().join(", ")}</span>
+          <span>
+            {incorrectPositionLetters.sort().map((letter, index) => (
+              <>
+                <span
+                  className={cn({
+                    "text-position-contrast":
+                      type === "position" && letter === character,
+                  })}
+                >
+                  {letter}
+                </span>
+                {index + 1 < incorrectPositionLetters.length ? "," : ""}
+              </>
+            ))}
+          </span>
         </span>
       )}
     </span>

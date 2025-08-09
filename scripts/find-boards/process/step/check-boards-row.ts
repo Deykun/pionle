@@ -1,5 +1,5 @@
 import chalk from "chalk";
-import type { FinderBoard } from "@/features/game/stores/api/fetchGame";
+import type { FinderBoard } from "@/features/game/stores/actions/fetchGame";
 import { formatLargeNumber } from "@/utils/format";
 import { formatDuration, timerStart, timerStatus } from "../../../utils/time";
 import { getBoardWithWordInRow } from "../utils/get-board-with-word-in-row";
