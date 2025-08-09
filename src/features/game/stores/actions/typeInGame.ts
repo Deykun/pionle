@@ -1,13 +1,15 @@
 import { applyTypeOnText } from "@/features/keyboard/utils/apply-type-on-text";
 
-import useGameStore, { submitWord } from "../gameStore";
+import useGameStore from "../gameStore";
+import { submitWord } from "./submitWord";
 
 export const typeInGame = async (keyCap: string) => {
   const state = useGameStore.getState();
 
-  const key = state.key;
-  const game = state.byKey[key];
-  if (!key || !game) {
+  const gameKey = state.key;
+  const game = state.byKey[gameKey];
+
+  if (!gameKey || !game) {
     return false;
   }
 
@@ -38,7 +40,7 @@ export const typeInGame = async (keyCap: string) => {
     ...state,
     byKey: {
       ...state.byKey,
-      [key]: {
+      [gameKey]: {
         ...game,
         guess: {
           ...game.guess,

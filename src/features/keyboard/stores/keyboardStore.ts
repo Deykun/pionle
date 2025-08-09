@@ -24,22 +24,6 @@ export const useKeyboardStore = create<KeyboardStoreState>()(
 );
 
 export const type = (keyCap: string) => {
-  // const gameState = useGameStore.getState();
-  // const wordLength = gameState.byKey[gameState.key]?.size.columns || 0;
-
-  // if (keyCap === "enter") {
-  //   const { typed } = useKeyboardStore.getState();
-  //   submitWord(typed).then((isSuccess) => {
-  //     if (isSuccess) {
-  //       useKeyboardStore.setState({
-  //         typed: "",
-  //       });
-  //     }
-  //   });
-
-  //   return;
-  // }
-
   useKeyboardStore.setState((state) => {
     const isKeySupported = state.keyboard.keyLines
       .flatMap((key) => key)

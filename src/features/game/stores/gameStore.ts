@@ -1,12 +1,8 @@
 import i18next from "i18next";
 import { create } from "zustand";
 import { devtools, persist, subscribeWithSelector } from "zustand/middleware";
-import {
-  getBoardPosition,
-  updateBoard,
-  type BoardPosition,
-} from "../utils/position";
 import type { Lang } from "@/config/types";
+import type { BoardPosition } from "../utils/position";
 import { fetchGame } from "./actions/fetchGame";
 
 export type Board = {
@@ -120,65 +116,5 @@ const fetchGameIfNeeded = async () => {
 fetchGameIfNeeded();
 
 useGameStore.subscribe((state) => state.key, fetchGameIfNeeded);
-
-export const submitWord = async (word: string) => {
-  const state = useGameStore.getState();
-
-  const key = state.key;
-  const game = state.byKey[key];
-  if (!key || !game) {
-    return false;
-  }
-
-  if (word.length !== game.size.columns) {
-    // alert("Too short");
-    return false;
-  }
-
-  const board = updateBoard({
-    word,
-    game,
-    modify: ({ cell, letter, solution, restInRow, typedInRowButIncorrect }) => {
-      const isAlreadyGuessed = cell.letter;
-      if (isAlreadyGuessed) {
-        return cell;
-      }
-
-      const isJustGuessed = letter === solution;
-      const isGuessed = isJustGuessed || cell.letter;
-      const isWrongPosition = !isGuessed && restInRow.includes(letter);
-
-      return {
-        ...cell,
-        letter: isJustGuessed ? letter : cell.letter,
-        incorrectPositionLetters: isWrongPosition
-          ? Array.from(new Set([...cell.incorrectPositionLetters, letter]))
-          : cell.incorrectPositionLetters,
-        incorrectLetters: Array.from(
-          new Set([...cell.incorrectLetters, ...typedInRowButIncorrect])
-        ),
-      };
-    },
-  });
-
-  useGameStore.setState({
-    ...state,
-    byKey: {
-      ...state.byKey,
-      [key]: {
-        ...game,
-        board,
-        guess: {
-          ...game.guess,
-          row: "",
-          column: "",
-        },
-        guesses: [...game.guesses, word],
-      },
-    },
-  });
-
-  return true;
-};
 
 export default useGameStore;

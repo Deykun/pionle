@@ -18,7 +18,7 @@ const Board = () => {
   return (
     <div className="text-center">
       <div
-        className={`inline-grid gap-2 p-3`}
+        className="inline-grid gap-2 p-3"
         style={{
           gridTemplateRows: `repeat(${size.rows}, minmax(0, auto))`,
           gridTemplateColumns: `repeat(${size.columns}, minmax(0, auto))`,
