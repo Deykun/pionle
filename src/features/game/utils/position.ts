@@ -24,8 +24,9 @@ type UpdateBoardParams = {
     letter: string;
     solution: string;
     restInRow: string[];
-    typedInRowButIncorrect: string[];
     restInColumn: string[];
+    typedInRowButIncorrect: string[];
+    typedInColumnButIncorrect: string[],
   }) => GuessBoardCell;
 };
 
@@ -59,6 +60,7 @@ export const updateBoard = ({
 
   const newBoard: GuessBoard = {};
 
+  // TODO: validate vertically
   const wordLetters = word.split("");
 
   for (let row = 0; row < size.rows; row++) {
@@ -72,14 +74,20 @@ export const updateBoard = ({
       const typedInRowButIncorrect = wordLetters.filter(
         (letter) => !solutionRowByIndex[row].includes(letter)
       );
+      const typedInColumnButIncorrect = wordLetters.filter(
+        (letter) => !solutionColumnByIndex[column].includes(letter)
+      );
+
 
       newBoard[getBoardPosition(row, column)] = modify({
         cell: board[getBoardPosition(row, column)],
+        // TODO: verify vertically
         letter: word.at(column) || "",
         solution: solution[getBoardPosition(row, column)].letter,
         restInRow,
         restInColumn,
         typedInRowButIncorrect,
+        typedInColumnButIncorrect,
       });
     }
   }

@@ -4,6 +4,7 @@ import { devtools, persist, subscribeWithSelector } from "zustand/middleware";
 import type { Lang } from "@/config/types";
 import type { BoardPosition } from "../utils/position";
 import { fetchGame } from "./actions/fetchGame";
+import { fetchGameIfNeeded } from "./actions/fetchGameIfNeeded";
 
 export type Board = {
   [position: BoardPosition]: {
@@ -13,8 +14,14 @@ export type Board = {
 
 export type GuessBoardCell = {
   letter: string;
-  incorrectPositionLetters: string[];
-  incorrectLetters: string[];
+  row: {
+    incorrectPositionLetters: string[];
+    incorrectLetters: string[];
+  };
+  column: {
+    incorrectPositionLetters: string[];
+    incorrectLetters: string[];
+  };
 };
 
 export type GuessBoard = Board & {
@@ -82,38 +89,9 @@ i18next.on("languageChanged", (language) => {
   }
 });
 
-const fetchGameIfNeeded = async () => {
-  const state = useGameStore.getState();
-  const key = state.key;
-
-  if (!key || state.byKey[key]) {
-    return;
-  }
-
-  const isAlreadyFetching = key === state.keyBeingLoaded;
-  if (isAlreadyFetching) {
-    return;
-  }
-
-  useGameStore.setState({
-    keyBeingLoaded: key,
-  });
-
-  const game = await fetchGame({
-    lang: i18next.language as Lang,
-    size: { rows: 5, columns: 5 },
-  });
-
-  useGameStore.setState((state) => ({
-    ...state,
-    byKey: {
-      ...state.byKey,
-      [key]: game,
-    },
-  }));
-};
-
-fetchGameIfNeeded();
+setTimeout(() => {
+  fetchGameIfNeeded();
+}, 1);
 
 useGameStore.subscribe((state) => state.key, fetchGameIfNeeded);
 

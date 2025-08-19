@@ -18,8 +18,14 @@ const getEmptyStateForGrid = (rows: number, columns: number) => {
     for (let column = 0; column < columns; column++) {
       board[getBoardPosition(row, column)] = {
         letter: "",
-        incorrectPositionLetters: [],
-        incorrectLetters: [],
+        row: {
+          incorrectPositionLetters: [],
+          incorrectLetters: [],
+        },
+        column: {
+          incorrectPositionLetters: [],
+          incorrectLetters: [],
+        },
       };
     }
   }

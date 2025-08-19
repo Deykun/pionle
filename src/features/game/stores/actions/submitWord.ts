@@ -29,7 +29,15 @@ export const submitWord = async (word: string) => {
   const board = updateBoard({
     word,
     game,
-    modify: ({ cell, letter, solution, restInRow, typedInRowButIncorrect }) => {
+    modify: ({
+      cell,
+      letter,
+      solution,
+      restInRow,
+      restInColumn,
+      typedInRowButIncorrect,
+      typedInColumnButIncorrect,
+    }) => {
       const isAlreadyGuessed = cell.letter;
       if (isAlreadyGuessed) {
         return cell;
@@ -37,17 +45,37 @@ export const submitWord = async (word: string) => {
 
       const isJustGuessed = letter === solution;
       const isGuessed = isJustGuessed || cell.letter;
-      const isWrongPosition = !isGuessed && restInRow.includes(letter);
+
+      const isWrongPositionInRow = !isGuessed && restInRow.includes(letter);
+      const isWrongPositionInColumn =
+        !isGuessed && restInColumn.includes(letter);
 
       return {
         ...cell,
         letter: isJustGuessed ? letter : cell.letter,
-        incorrectPositionLetters: isWrongPosition
-          ? Array.from(new Set([...cell.incorrectPositionLetters, letter]))
-          : cell.incorrectPositionLetters,
-        incorrectLetters: Array.from(
-          new Set([...cell.incorrectLetters, ...typedInRowButIncorrect])
-        ),
+        row: {
+          incorrectPositionLetters: isWrongPositionInRow
+            ? Array.from(
+                new Set([...cell.row.incorrectPositionLetters, letter])
+              )
+            : cell.row.incorrectPositionLetters,
+          incorrectLetters: Array.from(
+            new Set([...cell.row.incorrectLetters, ...typedInRowButIncorrect])
+          ),
+        },
+        column: {
+          incorrectPositionLetters: isWrongPositionInColumn
+            ? Array.from(
+                new Set([...cell.column.incorrectPositionLetters, letter])
+              )
+            : cell.column.incorrectPositionLetters,
+          incorrectLetters: Array.from(
+            new Set([
+              ...cell.column.incorrectLetters,
+              ...typedInColumnButIncorrect,
+            ])
+          ),
+        },
       };
     },
   });
