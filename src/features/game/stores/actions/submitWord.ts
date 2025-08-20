@@ -13,7 +13,14 @@ export const submitWord = async (word: string) => {
     return false;
   }
 
-  if (word.length !== game.size.columns) {
+  console.log(`Word: ${word}`);
+  const mode = game.guess.mode;
+
+  const isExpectedLength =
+    mode === "row"
+      ? word.length !== game.size.columns
+      : word.length !== game.size.rows;
+  if (isExpectedLength) {
     return false;
   }
 

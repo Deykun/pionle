@@ -74,14 +74,14 @@ export const BoardCell = ({ row, column }: Props) => {
           "text-center uppercase font-bold",
           "relative border-2 duration-300",
           "text-white leading-14",
+          "bg-background",
           {
-            "text-correct-contrast border-correct": type === "guessed",
+            "text-correct-contrast border-correct border-background": type === "guessed",
             "text-gray-300 border-gray-100": ["wrong", "position"].includes(
               type
             ),
-            "bg-transparent text-black border-gray-200": type === "empty",
-            "bg-transparent text-correct-contrast border-correct-soft":
-              type === "regular",
+            "text-black border-gray-200 border-dashed": type === "empty",
+            "text-correct-contrast border-correct-soft border-dashed": type === "regular",
           }
         )}
       >
@@ -112,11 +112,13 @@ export const BoardCell = ({ row, column }: Props) => {
         </span>
         {incorrectPositionLetters.length > 0 && (
           <span
+            key={incorrectPositionLetters.join("")}
             className={cn(
               "absolute bottom-0.25 right-1",
               "font-semibold text-position-contrast text-nowrap",
               "text-[8px] leading-none tracking-wider duration-300",
               "flex items-center gap-0.5",
+              "board-cell",
               {
                 "text-correct-with-position tracking-tight": type === "guessed",
                 "text-correct tracking-tight": type === "regular",

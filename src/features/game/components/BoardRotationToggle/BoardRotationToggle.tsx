@@ -9,9 +9,18 @@ export const BoardRotationToggle = () => {
     (store) => store.byKey[store.key]?.guess?.mode || "row"
   );
 
+  const handleClick = () => {
+    (document.activeElement as HTMLElement)?.blur();
+    rotateBoard();
+  };
+
   return (
-    <button onClick={rotateBoard}>
-      {mode === "row" ? <IconTextHorizontal className="size-6" /> : <IconTextVertical className="size-6" />}
+    <button onClick={handleClick}>
+      {mode === "row" ? (
+        <IconTextHorizontal className="size-6" />
+      ) : (
+        <IconTextVertical className="size-6" />
+      )}
     </button>
   );
 };

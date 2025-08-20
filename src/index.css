@@ -12,6 +12,10 @@ body {
   background: var(--color-background);
 }
 
+button {
+  cursor: pointer;
+}
+
 @theme {
   --color-text: #222;
   --color-background: rgba(252, 252, 252, 1);
@@ -23,7 +27,7 @@ body {
   --color-correct-contrast: #5e744f;
   --color-correct-soft: #e1e8c0;
 
-  --color-correct-with-position: #fff5d7;
+  --color-correct-with-position: #170907;
 
   --color-position-contrast: #d78b00;
 
@@ -106,4 +110,17 @@ body {
 
 .board-flip-alt {
   animation: scaleHalfAtMid2 600ms ease-in-out;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.board-cell {
+  animation: fadeIn 600ms linear;
 }

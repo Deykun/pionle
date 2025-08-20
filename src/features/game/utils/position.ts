@@ -1,8 +1,4 @@
-import type {
-  Game,
-  GuessBoard,
-  GuessBoardCell,
-} from "../stores/gameStore";
+import type { Game, GuessBoard, GuessBoardCell } from "../stores/gameStore";
 
 type Row = number;
 type Column = number;
@@ -26,7 +22,7 @@ type UpdateBoardParams = {
     restInRow: string[];
     restInColumn: string[];
     typedInRowButIncorrect: string[];
-    typedInColumnButIncorrect: string[],
+    typedInColumnButIncorrect: string[];
   }) => GuessBoardCell;
 };
 
@@ -35,7 +31,12 @@ export const updateBoard = ({
   game,
   modify,
 }: UpdateBoardParams): GuessBoard => {
-  const { size, board, solution } = game;
+  const {
+    size,
+    board,
+    solution,
+    guess: { mode },
+  } = game;
   const solutionRowByIndex: SolutionCellByIndex = {};
   const solutionColumnByIndex: SolutionCellByIndex = {};
 
@@ -78,11 +79,11 @@ export const updateBoard = ({
         (letter) => !solutionColumnByIndex[column].includes(letter)
       );
 
+      const letter = mode === "row" ? word.at(column) : word.at(row);
 
       newBoard[getBoardPosition(row, column)] = modify({
         cell: board[getBoardPosition(row, column)],
-        // TODO: verify vertically
-        letter: word.at(column) || "",
+        letter: letter || "",
         solution: solution[getBoardPosition(row, column)].letter,
         restInRow,
         restInColumn,
