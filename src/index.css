@@ -12,6 +12,10 @@ body {
   background: var(--color-background);
 }
 
+button {
+  cursor: pointer;
+}
+
 @theme {
   --color-text: #222;
   --color-background: rgba(252, 252, 252, 1);
@@ -23,7 +27,7 @@ body {
   --color-correct-contrast: #5e744f;
   --color-correct-soft: #e1e8c0;
 
-  --color-correct-with-position: #fff5d7;
+  --color-correct-with-position: #170907;
 
   --color-position-contrast: #d78b00;
 
@@ -64,4 +68,59 @@ body {
   --incorrect-red-contrast: #d20707;
   --incorrect-on-green: black;
   --stroke-contrast: #6c6c6c; */
+}
+
+.transition-bounce {
+  transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.1);
+}
+
+@keyframes scaleHalfAtMid {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleHalfAtMid2 {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.board-flip {
+  animation: scaleHalfAtMid 600ms ease-in-out;
+}
+
+.board-flip-alt {
+  animation: scaleHalfAtMid2 600ms ease-in-out;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.board-cell {
+  animation: fadeIn 600ms linear;
 }

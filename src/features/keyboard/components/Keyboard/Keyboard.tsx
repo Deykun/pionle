@@ -3,7 +3,13 @@ import KeyCap from "../KeyCap/KeyCap";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
 import useKeyboardStore from "../../stores/keyboardStore";
 
-const Keyboard = () => {
+type Props = {
+  classNameByCharacter?: {
+    [character: string]: string;
+  };
+};
+
+const Keyboard = ({ classNameByCharacter }: Props) => {
   const keyLines = useKeyboardStore((state) => state.keyboard.keyLines);
 
   useKeyboardListener();
@@ -18,7 +24,11 @@ const Keyboard = () => {
       {keyLines.map((line) => (
         <div key={line[0]} className="flex justify-center gap-1 xs:gap-2">
           {line.map((key) => (
-            <KeyCap key={key} character={key} />
+            <KeyCap
+              key={key}
+              character={key}
+              className={classNameByCharacter?.[key]}
+            />
           ))}
         </div>
       ))}
