@@ -1,6 +1,7 @@
+import i18next from "i18next";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
-import type { Keyboard } from "@/config/types";
+import type { Keyboard, Lang } from "@/config/types";
 import { configByLang } from "@/config";
 
 type KeyboardStoreState = {
@@ -22,6 +23,18 @@ export const useKeyboardStore = create<KeyboardStoreState>()(
     { name: "keyboardStore" }
   )
 );
+
+const refreshKeyboard = () => {
+  if (!i18next.language) {
+    return;
+  }
+
+  useKeyboardStore.setState({
+    keyboard: configByLang[i18next.language as Lang].keyboards[0],
+  });
+};
+
+i18next.on("languageChanged", refreshKeyboard);
 
 export const type = (keyCap: string) => {
   useKeyboardStore.setState((state) => {
