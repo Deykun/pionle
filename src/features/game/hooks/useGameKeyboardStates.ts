@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import useGameStore from "../stores/gameStore";
 import { getBoardPosition } from "../utils/position";
+import { getBoardWithoutGuessedWords } from "../utils/getBoardWithoutGuessedWords";
 
 const EMPTY_OBJECT = {};
 
@@ -36,12 +37,20 @@ function useGameKeyboardStates(): ClassNameByCharacter {
       return EMPTY_OBJECT;
     }
 
-    const allTypedLettersRaw = Object.values(board).reduce(
+    const boardWithoutGuessedWords = getBoardWithoutGuessedWords({
+      board,
+      mode,
+      size,
+    });
+
+    const allTypedLettersRaw = Object.values(boardWithoutGuessedWords).reduce(
       (stack: string[], cell) => {
         return [
           ...stack,
           ...cell.row.incorrectLetters,
           ...cell.row.incorrectPositionLetters,
+          ...cell.column.incorrectLetters,
+          ...cell.column.incorrectPositionLetters,
         ];
       },
       []
@@ -58,7 +67,7 @@ function useGameKeyboardStates(): ClassNameByCharacter {
         mode === "row"
           ? getBoardPosition(cellIndex, typedIndex)
           : getBoardPosition(typedIndex, cellIndex);
-      const cell = board[cellPosition];
+      const cell = boardWithoutGuessedWords[cellPosition];
 
       if (cell.letter) {
         correctLetters.push(cell.letter);
@@ -106,7 +115,8 @@ function useGameKeyboardStates(): ClassNameByCharacter {
         return stack;
       }
 
-      stack[letter] = "bg-correct-soft border-correct-soft text-correct-contrast";
+      stack[letter] =
+        "bg-correct-soft border-correct-soft text-correct-contrast";
 
       return stack;
     }, {});

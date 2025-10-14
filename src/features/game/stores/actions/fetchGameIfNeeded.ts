@@ -1,6 +1,6 @@
 import i18next from "i18next";
 import type { Lang } from "@/config/types";
-import useGameStore, { type Game } from "../gameStore";
+import useGameStore from "../gameStore";
 import { fetchGame } from "./fetchGame";
 
 export const fetchGameIfNeeded = async () => {
@@ -22,7 +22,7 @@ export const fetchGameIfNeeded = async () => {
 
   const game = await fetchGame({
     lang: i18next.language as Lang,
-    size: { rows: 5, columns: 5 },
+    size: { rows: 4, columns: 4 },
   });
 
   useGameStore.setState((state) => ({
