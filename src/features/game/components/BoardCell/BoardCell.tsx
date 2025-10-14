@@ -64,7 +64,7 @@ export const BoardCell = ({ row, column }: Props) => {
 
   return (
     <span
-      className={cn("size-14", "duration-600 delay-150 transition-bounce", {
+      className={cn("size-14", "duration-600 delay-0 transition-bounce", {
         "scale-x-[-1] -rotate-90": mode === "column",
       })}
     >
@@ -76,7 +76,7 @@ export const BoardCell = ({ row, column }: Props) => {
           "text-white leading-14",
           "bg-background",
           {
-            "text-correct-contrast border-correct border-background": type === "guessed",
+            "text-correct-contrast border-background": type === "guessed",
             "text-gray-300 border-gray-100": ["wrong", "position"].includes(
               type
             ),

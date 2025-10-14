@@ -6,6 +6,7 @@ import IconSend from "@/components/Icons/IconSend";
 import IconRemove from "@/components/Icons/IconRemove";
 
 type Props = {
+  className?: string;
   character: string;
 };
 
@@ -16,7 +17,7 @@ const IconByCharacter: {
   enter: IconSend,
 };
 
-const KeyCap = ({ character }: Props) => {
+const KeyCap = ({ className, character }: Props) => {
   const isActive = useKeyboardStore((state) => state.active === character);
 
   const CharacterIcon = IconByCharacter[character];
@@ -24,13 +25,16 @@ const KeyCap = ({ character }: Props) => {
   return (
     <button
       className={cn(
-        "py-2 px-1 min-w-[8%] border border-outline rounded-md uppercase duration-100",
+        "py-2 px-1 min-w-[8%] border-2 border-outline rounded-md uppercase duration-200",
         "uppercase text-center font-semibold active:scale-[0.8]",
         "cursor-pointer inline-flex justify-center",
         {
+          [className || ""]: className,
           "scale-[0.9]": isActive,
-          "min-w-[10%] bg-red-400 text-white border-red-500": character === "backspace",
-          "min-w-[10%] bg-blue-400 text-white border-blue-500": character === "enter",
+          "min-w-[10%] bg-red-400 text-white border-red-500":
+            character === "backspace",
+          "min-w-[10%] bg-blue-400 text-white border-blue-500":
+            character === "enter",
         }
       )}
       onClick={() => type(character)}
