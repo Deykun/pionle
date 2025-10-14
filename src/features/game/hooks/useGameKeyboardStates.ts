@@ -93,14 +93,6 @@ function useGameKeyboardStates(): ClassNameByCharacter {
       .filter(([, number]) => number === modeSizeAlt)
       .map(([letter]) => letter);
 
-    console.log({
-      typedIndex,
-      allTypedLetters,
-      correctLetters,
-      incorrectLetters,
-      numbersOfIncorrectLettersForTypedIndex,
-    });
-
     return allTypedLetters.reduce((stack: ClassNameByCharacter, letter) => {
       if (correctLetters.includes(letter)) {
         stack[letter] = "bg-correct border-correct text-correct-contrast";
