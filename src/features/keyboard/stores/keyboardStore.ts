@@ -1,8 +1,8 @@
+import i18next from "i18next";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 import type { Keyboard, Lang } from "@/config/types";
 import { configByLang } from "@/config";
-import i18next from "i18next";
 
 type KeyboardStoreState = {
   key: string;
