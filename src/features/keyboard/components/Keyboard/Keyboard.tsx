@@ -1,7 +1,8 @@
+import type { PropsWithChildren } from "react";
 import { cn } from "@/utils/tailwind";
-import KeyCap from "../KeyCap/KeyCap";
 import useKeyboardListener from "../../hooks/useKeyboardListener";
 import useKeyboardStore from "../../stores/keyboardStore";
+import KeyCapWithType from "../KeyCap/KeyCapWithType";
 
 type Props = {
   classNameByCharacter?: {
@@ -9,7 +10,10 @@ type Props = {
   };
 };
 
-const Keyboard = ({ classNameByCharacter }: Props) => {
+const Keyboard = ({
+  children,
+  classNameByCharacter,
+}: PropsWithChildren<Props>) => {
   const keyLines = useKeyboardStore((state) => state.keyboard.keyLines);
 
   useKeyboardListener();
@@ -23,8 +27,8 @@ const Keyboard = ({ classNameByCharacter }: Props) => {
     >
       {keyLines.map((line) => (
         <div key={line[0]} className="flex justify-center gap-1 xs:gap-2">
-          {line.map((key) => (
-            <KeyCap
+          {line.map((key) => key.startsWith('placeholder') ? children : (
+            <KeyCapWithType
               key={key}
               character={key}
               className={classNameByCharacter?.[key]}
