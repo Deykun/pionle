@@ -17,11 +17,11 @@ button {
 }
 
 @theme {
-  --color-text: #222;
-  --color-background: rgba(252, 252, 252, 1);
+  --color-text: rgba(252, 252, 252, 1);
+  --color-background: #2f2f2f;
   --color-green: #4fb061;
   --color-green: #b1d09d;
-  --color-outline: #e6e3e3;
+  --color-outline: #4f4e4e;
 
   --color-correct: #b1d09d;
   --color-correct-contrast: #5e744f;
@@ -29,45 +29,31 @@ button {
 
   --color-correct-with-position: #170907;
 
-  --color-position-contrast: #d78b00;
+  --color-position-contrast: #e85900;
 
-  /* --text: #222;
-  --text-alt: #8c8c8c;
-  --text-extreme: black;
-  --text-weaker: rgba(34, 34, 34, 0.5);
-  --background: rgba(252, 252, 252, 1);
-  --background-transparent: rgba(252, 252, 252, 0.5);
-  --border: #cacaca;
-  --toast-text: white;
-  --toast-bacground: rgba(0, 0, 0, 1);
-  --flag-shadow: rgba(0, 0, 0, 0.2);
-  --blue: #26c;
-  --blue-stronger: #275fb3;
-  --blue-weaker: #7392c1;
-  --blue-contrast: white;
-  --blue-on-background: #26c;
-  --green: #4fb061;
-  --green-stronger: #1c732d;
-  --green-contrast: white;
-  --green-stronger-contrast: rgba(252, 252, 252, 1);
-  --green-on-background: #1c732d;
-  --orange: #e8b838;
-  --orange-stronger: #a47e18;
-  --orange-contrast: white;
-  --red: #800101;
-  --red-weaker: #da8383;
-  --red-contrast: white;
-  --red-on-background: #800101;
-  --untyped: #eee;
-  --untyped-contrast: #1e1e1e;
-  --typed: black;
-  --typed-contrast: white;
-  --incorrect: #d4d4d4;
-  --incorrect-contrast: white;
-  --incorrect-red: #f7b5b5;
-  --incorrect-red-contrast: #d20707;
-  --incorrect-on-green: black;
-  --stroke-contrast: #6c6c6c; */
+  --color-wrong: #5c5e62;
+  --color-wrong-contrast: #8d95a3;
+}
+
+html[data-theme="light"] {
+  @theme {
+    --color-text: #222;
+    --color-background: rgba(252, 252, 252, 1);
+    --color-green: #4fb061;
+    --color-green: #b1d09d;
+    --color-outline: #e6e3e3;
+
+    --color-correct: #b1d09d;
+    --color-correct-contrast: #5e744f;
+    --color-correct-soft: #e1e8c0;
+
+    --color-correct-with-position: #170907;
+
+    --color-position-contrast: #e85900;
+
+    --color-wrong: #f3f4f6;
+    --color-wrong-contrast: #d1d5dc;
+  }
 }
 
 .transition-bounce {
@@ -80,7 +66,7 @@ button {
     opacity: 1;
   }
   50% {
-    transform: scale(0.9);
+    transform: scale(0.7);
     opacity: 0.5;
   }
   100% {
@@ -95,7 +81,7 @@ button {
     opacity: 1;
   }
   50% {
-    transform: scale(0.9);
+    transform: scale(0.7);
     opacity: 0.5;
   }
   100% {

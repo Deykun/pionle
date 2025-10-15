@@ -1,11 +1,5 @@
-
-
 const PageSettings = () => {
-  return (
-    <>
-      Settings
-    </>
-  );
+  return <>Settings</>;
 };
 
 export default PageSettings;
