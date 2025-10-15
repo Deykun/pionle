@@ -3,7 +3,6 @@ import { create } from "zustand";
 import { devtools, persist, subscribeWithSelector } from "zustand/middleware";
 import type { Lang } from "@/config/types";
 import type { BoardPosition } from "../utils/position";
-import { fetchGame } from "./actions/fetchGame";
 import { fetchGameIfNeeded } from "./actions/fetchGameIfNeeded";
 
 export type Board = {

@@ -110,7 +110,7 @@ function useGameKeyboardStates(): ClassNameByCharacter {
       }
 
       if (areAllGuessed || incorrectLetters.includes(letter)) {
-        stack[letter] = "bg-gray-100 border-gray-100 text-gray-300";
+        stack[letter] = "bg-wrong border-wrong text-wrong-contrast";
 
         return stack;
       }

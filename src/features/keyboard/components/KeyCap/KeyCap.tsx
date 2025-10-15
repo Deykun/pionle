@@ -1,6 +1,5 @@
-import React from "react";
+import React, { type PropsWithChildren } from "react";
 import { cn } from "@/utils/tailwind";
-import useKeyboardStore, { type } from "../../stores/keyboardStore";
 
 import IconSend from "@/components/Icons/IconSend";
 import IconRemove from "@/components/Icons/IconRemove";
@@ -8,6 +7,8 @@ import IconRemove from "@/components/Icons/IconRemove";
 type Props = {
   className?: string;
   character: string;
+  isActive?: boolean;
+  onClick: () => void;
 };
 
 const IconByCharacter: {
@@ -17,15 +18,19 @@ const IconByCharacter: {
   enter: IconSend,
 };
 
-const KeyCap = ({ className, character }: Props) => {
-  const isActive = useKeyboardStore((state) => state.active === character);
-
+const KeyCap = ({
+  children,
+  className,
+  character,
+  onClick,
+  isActive,
+}: PropsWithChildren<Props>) => {
   const CharacterIcon = IconByCharacter[character];
 
   return (
     <button
       className={cn(
-        "py-2 px-1 min-w-[8%] border-2 border-outline rounded-md uppercase duration-200",
+        "py-2 px-1 min-w-[8%] border-1 border-outline rounded-md duration-200",
         "uppercase text-center font-semibold active:scale-[0.8]",
         "cursor-pointer inline-flex justify-center",
         {
@@ -35,12 +40,15 @@ const KeyCap = ({ className, character }: Props) => {
             character === "backspace",
           "min-w-[10%] bg-blue-400 text-white border-blue-500":
             character === "enter",
+          "min-w-[10%] bg-blue-100 text-blue-900 border-blue-100":
+            character === "rotate",
         }
       )}
-      onClick={() => type(character)}
+      onClick={onClick}
     >
       {CharacterIcon && <CharacterIcon className="size-6" />}
-      {!CharacterIcon && character}
+      {!CharacterIcon && !children && character}
+      {children}
     </button>
   );
 };

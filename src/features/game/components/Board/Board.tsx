@@ -4,7 +4,6 @@ import useGameStore from "@/features/game/stores/gameStore";
 import useOnTyping from "@/features/keyboard/hooks/useOnTyping";
 
 import BoardCell from "../BoardCell/BoardCell";
-import BoardTip from "../BoardTip/BoardTip";
 import { typeInGame } from "../../stores/actions/typeInGame";
 
 const Board = () => {
@@ -51,7 +50,6 @@ const Board = () => {
           )}
         </div>
       </div>
-      <BoardTip />
     </div>
   );
 };

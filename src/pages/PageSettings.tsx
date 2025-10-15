@@ -1,9 +1,9 @@
-
+import ThemeSettings from "@/features/theme/components/ThemeSettings";
 
 const PageSettings = () => {
   return (
     <>
-      Settings
+      <ThemeSettings />
     </>
   );
 };

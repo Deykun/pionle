@@ -77,10 +77,10 @@ export const BoardCell = ({ row, column }: Props) => {
           "bg-background",
           {
             "text-correct-contrast border-background": type === "guessed",
-            "text-gray-300 border-gray-100": ["wrong", "position"].includes(
+            "text-wrong-contrast border-wrong": ["wrong", "position"].includes(
               type
             ),
-            "text-black border-gray-200 border-dashed": type === "empty",
+            "text-black border-outline border-dashed": type === "empty",
             "text-correct-contrast border-correct-soft border-dashed": type === "regular",
           }
         )}
@@ -92,7 +92,7 @@ export const BoardCell = ({ row, column }: Props) => {
             "bg-transparent scale-25 duration-300",
             {
               "scale-100 bg-correct": type === "guessed",
-              "scale-100 bg-gray-100": ["wrong", "position"].includes(type),
+              "scale-100 bg-wrong": ["wrong", "position"].includes(type),
             }
           )}
         ></span>
@@ -122,13 +122,13 @@ export const BoardCell = ({ row, column }: Props) => {
               {
                 "text-correct-with-position tracking-tight": type === "guessed",
                 "text-correct tracking-tight": type === "regular",
-                "text-gray-500": ["position", "wrong"].includes(type),
+                "text-wrong-contrast": ["position", "wrong"].includes(type),
               }
             )}
           >
             <IconHorizontalArrows className="size-3 opacity-0 group-hover:opacity-100 duration-300" />
             <span>
-              {incorrectPositionLetters.sort().map((letter, index) => (
+              {incorrectPositionLetters.map((letter, index) => (
                 <>
                   <span
                     className={cn({

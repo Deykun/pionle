@@ -45,17 +45,10 @@ export const submitWord = async (word: string) => {
       typedInRowButIncorrect,
       typedInColumnButIncorrect,
     }) => {
-      const isAlreadyGuessed = cell.letter;
-      if (isAlreadyGuessed) {
-        return cell;
-      }
-
       const isJustGuessed = letter === solution;
-      const isGuessed = isJustGuessed || cell.letter;
 
-      const isWrongPositionInRow = !isGuessed && restInRow.includes(letter);
-      const isWrongPositionInColumn =
-        !isGuessed && restInColumn.includes(letter);
+      const isWrongPositionInRow = restInRow.includes(letter);
+      const isWrongPositionInColumn = restInColumn.includes(letter);
 
       return {
         ...cell,

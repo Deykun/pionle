@@ -1,6 +1,7 @@
 import useGameStore from "@/features/game/stores/gameStore";
 
 import { rotateBoard } from "@/features/game/stores/actions/rotateBoard";
+import KeyCap from "@/features/keyboard/components/KeyCap/KeyCap";
 import IconTextHorizontal from "@/components/Icons/IconTextHorizontal";
 import IconTextVertical from "@/components/Icons/IconTextVertical";
 
@@ -15,13 +16,13 @@ export const BoardRotationToggle = () => {
   };
 
   return (
-    <button onClick={handleClick}>
+    <KeyCap character="rotate" onClick={handleClick}>
       {mode === "row" ? (
         <IconTextHorizontal className="size-6" />
       ) : (
         <IconTextVertical className="size-6" />
       )}
-    </button>
+    </KeyCap>
   );
 };
 

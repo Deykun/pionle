@@ -31,7 +31,7 @@ const Routes = () => {
   }, [i18n.language, t]);
 
   return (
-    <>
+    <div className="mt-4">
       <Switch>
         {languages.map((lang) => (
           <>
@@ -43,7 +43,7 @@ const Routes = () => {
           </>
         ))}
       </Switch>
-    </>
+    </div>
   );
 };
 

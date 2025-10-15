@@ -18,7 +18,7 @@ export const useKeyboardStore = create<KeyboardStoreState>()(
         key: "",
         timestamp: new Date().getTime(),
         active: "",
-        keyboard: configByLang["pl"].keyboards[0],
+        keyboard: configByLang["en"].keyboards[0],
       } satisfies KeyboardStoreState),
     { name: "keyboardStore" }
   )
@@ -33,6 +33,10 @@ const refreshKeyboard = () => {
     keyboard: configByLang[i18next.language as Lang].keyboards[0],
   });
 };
+
+setTimeout(() => {
+  refreshKeyboard();
+}, 1);
 
 i18next.on("languageChanged", refreshKeyboard);
 

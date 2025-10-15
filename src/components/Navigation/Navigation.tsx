@@ -1,7 +1,10 @@
 // import { useTranslation } from "react-i18next";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "wouter";
+
 import IconFlag from "@/components/Icons/IconFlag";
+import IconSettings from "../Icons/IconSettings";
+import IconInfo from "../Icons/IconInfo";
 
 const Navigation = () => {
   const [path] = useLocation();
@@ -9,11 +12,13 @@ const Navigation = () => {
 
   return (
     <header className="flex justify-between items-center border border-t-0 border-outline px-3 py-1 rounded-b-lg">
-      <button>🛟</button>
+      <button>
+        <IconInfo className="size-6" />
+      </button>
       <div className="relative px-2">
         <Link
           to={`/pionle/${i18n.language}`}
-          className="text-[28px] font-[800] uppercase tracking-wider"
+          className="text-[28px] font-[700] uppercase tracking-wider"
         >
           PIONLE
         </Link>
@@ -31,7 +36,7 @@ const Navigation = () => {
         to={`/pionle/${i18n.language}/${t("route.settings")}`}
         className="leading-none"
       >
-        🛠️
+        <IconSettings className="size-6" />
       </Link>
     </header>
   );
