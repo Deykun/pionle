@@ -3,5 +3,7 @@
   "seo.pageTitle": "PIONLE - word game",
   "seo.metaDescription": "Guess words horizontally and vertically in a crossword without black squares.",
   "seo.openGraphTitle": "PIONLE - word game",
-  "seo.openGraphDescription": "Guess words horizontally and vertically in a crossword without black squares."
+  "seo.openGraphDescription": "Guess words horizontally and vertically in a crossword without black squares.",
+  "settings.changeThemeToDark": "Turn on dark mode",
+  "settings.changeThemeToLight": "Turn on light mode"
 }

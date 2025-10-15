@@ -30,7 +30,7 @@ const KeyCap = ({
   return (
     <button
       className={cn(
-        "py-2 px-1 min-w-[8%] border-1 border-transparent border-outline rounded-md uppercase duration-200",
+        "py-2 px-1 min-w-[8%] border-1 border-outline rounded-md duration-200",
         "uppercase text-center font-semibold active:scale-[0.8]",
         "cursor-pointer inline-flex justify-center",
         {

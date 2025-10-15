@@ -36,24 +36,22 @@ button {
 }
 
 html[data-theme="light"] {
-  @theme {
-    --color-text: #222;
-    --color-background: rgba(252, 252, 252, 1);
-    --color-green: #4fb061;
-    --color-green: #b1d09d;
-    --color-outline: #e6e3e3;
+  --color-text: #222;
+  --color-background: rgba(252, 252, 252, 1);
+  --color-green: #4fb061;
+  --color-green: #b1d09d;
+  --color-outline: #e6e3e3;
 
-    --color-correct: #b1d09d;
-    --color-correct-contrast: #5e744f;
-    --color-correct-soft: #e1e8c0;
+  --color-correct: #b1d09d;
+  --color-correct-contrast: #5e744f;
+  --color-correct-soft: #e1e8c0;
 
-    --color-correct-with-position: #170907;
+  --color-correct-with-position: #170907;
 
-    --color-position-contrast: #e85900;
+  --color-position-contrast: #e85900;
 
-    --color-wrong: #f3f4f6;
-    --color-wrong-contrast: #d1d5dc;
-  }
+  --color-wrong: #f3f4f6;
+  --color-wrong-contrast: #d1d5dc;
 }
 
 .transition-bounce {

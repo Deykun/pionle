@@ -1,5 +1,11 @@
+import ThemeSettings from "@/features/theme/components/ThemeSettings";
+
 const PageSettings = () => {
-  return <>Settings</>;
+  return (
+    <>
+      <ThemeSettings />
+    </>
+  );
 };
 
 export default PageSettings;
