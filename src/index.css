@@ -23,13 +23,13 @@ button {
   --color-green: #b1d09d;
   --color-outline: #4f4e4e;
 
-  --color-correct: #b1d09d;
-  --color-correct-contrast: #5e744f;
-  --color-correct-soft: #e1e8c0;
+  --color-correct: #5e744f;
+  --color-correct-contrast: #b1d09d;
+  --color-correct-soft: #5e744f;
 
   --color-correct-with-position: #170907;
 
-  --color-position-contrast: #e85900;
+  --color-position-contrast: #f07c00;
 
   --color-wrong: #5c5e62;
   --color-wrong-contrast: #8d95a3;
