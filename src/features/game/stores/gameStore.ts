@@ -94,4 +94,18 @@ setTimeout(() => {
 
 useGameStore.subscribe((state) => state.key, fetchGameIfNeeded);
 
+export const startNewGame = () => {
+  useGameStore.setState((state) => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { [state?.key]: currentGame, ...byKey } = state.byKey;
+
+    return {
+      keyBeingLoaded: '',
+      byKey,
+    };
+  });
+
+  fetchGameIfNeeded();
+};
+
 export default useGameStore;

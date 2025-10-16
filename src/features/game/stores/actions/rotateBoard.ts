@@ -19,8 +19,6 @@ export const rotateBoard = async () => {
         guess: {
           ...game.guess,
           mode: game.guess.mode === "row" ? "column" : "row",
-          row: "",
-          column: "",
         },
       },
     },

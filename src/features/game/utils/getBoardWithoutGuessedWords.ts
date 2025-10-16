@@ -122,6 +122,7 @@ export const getBoardWithoutGuessedWords = ({
             ...incorrectEmpty,
             incorrectLetters: [
               ...cell.row.incorrectLetters,
+              // We marked correct letters wrong to avoid hinting at them.
               ...guessedWordsByIndex[index],
             ],
           },
@@ -129,6 +130,7 @@ export const getBoardWithoutGuessedWords = ({
             ...incorrectEmpty,
             incorrectLetters: [
               ...cell.column.incorrectLetters,
+              // We marked correct letters wrong to avoid hinting at them.
               ...guessedWordsByIndex[index],
             ],
           },
