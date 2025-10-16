@@ -20,9 +20,22 @@ export const BoardCellMarker = ({
   numberOfGridRows,
   numberOfGridColumns,
 }: Props) => {
-  const mode = useGameStore(
-    (store) => store.byKey[store.key]?.guess?.mode || "row"
-  );
+    const mode = useGameStore(
+      (store) => store.byKey[store.key]?.guess?.mode || "row"
+    );
+    const typed = useGameStore((store) => {
+      const guess = store?.byKey[store.key]?.guess;
+  
+      if (!guess) {
+        return "";
+      }
+  
+      if (guess.mode === "row") {
+        return guess.row.slice(column, column + 1) || "";
+      }
+  
+      return guess.column.slice(row, row + 1) || "";
+    });
 
   const { isFirst, isLast, axis } = useMemo(() => {
     const isFirst = row === -1 || column === -1;
@@ -101,10 +114,7 @@ export const BoardCellMarker = ({
               <IconArrowFlip className="size-4" />
             </button>
           )}
-          {/* {row}x{column} */}
-          {/* {axis} */}
-          {/* {isFirst && "f"} */}
-          {/* {isLast && "l"} */}
+          {isLast && <span className="text-xs text-correct-on-background">{typed}</span>}
         </span>
       </span>
     </span>
