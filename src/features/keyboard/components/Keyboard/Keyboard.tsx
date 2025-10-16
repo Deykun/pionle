@@ -21,8 +21,9 @@ const Keyboard = ({
   return (
     <aside
       className={cn(
-        "fixed bottom-0 left-1/2 -translate-x-1/2 w-[500px] max-w-full p-3",
-        "border border-b-0 border-outline flex flex-col gap-2 rounded-t-lg"
+        "fixed bottom-0 left-1/2 z-1 -translate-x-1/2 w-[500px] max-w-full p-3",
+        "border border-b-0 border-outline flex flex-col gap-2 rounded-t-lg",
+        "bg-background"
       )}
     >
       {keyLines.map((line) => (

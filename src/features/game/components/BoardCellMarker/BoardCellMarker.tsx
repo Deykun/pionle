@@ -20,22 +20,22 @@ export const BoardCellMarker = ({
   numberOfGridRows,
   numberOfGridColumns,
 }: Props) => {
-    const mode = useGameStore(
-      (store) => store.byKey[store.key]?.guess?.mode || "row"
-    );
-    const typed = useGameStore((store) => {
-      const guess = store?.byKey[store.key]?.guess;
-  
-      if (!guess) {
-        return "";
-      }
-  
-      if (guess.mode === "row") {
-        return guess.row.slice(column, column + 1) || "";
-      }
-  
-      return guess.column.slice(row, row + 1) || "";
-    });
+  const mode = useGameStore(
+    (store) => store.byKey[store.key]?.guess?.mode || "row"
+  );
+  const typed = useGameStore((store) => {
+    const guess = store?.byKey[store.key]?.guess;
+
+    if (!guess) {
+      return "";
+    }
+
+    if (guess.mode === "row") {
+      return guess.row.slice(column, column + 1) || "";
+    }
+
+    return guess.column.slice(row, row + 1) || "";
+  });
 
   const { isFirst, isLast, axis } = useMemo(() => {
     const isFirst = row === -1 || column === -1;
@@ -114,7 +114,20 @@ export const BoardCellMarker = ({
               <IconArrowFlip className="size-4" />
             </button>
           )}
-          {isLast && <span className="text-xs text-correct-on-background">{typed}</span>}
+          {isLast && (
+            <span
+              className={cn(
+                "text-xs text-correct-on-background",
+                "opacity-100",
+                "duration-500 transition-opacity",
+                {
+                  "text-md leading-none opacity-0": typed.length === 0,
+                }
+              )}
+            >
+              {typed}
+            </span>
+          )}
         </span>
       </span>
     </span>

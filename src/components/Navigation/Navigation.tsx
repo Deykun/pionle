@@ -25,6 +25,7 @@ const Navigation = () => {
         <Link
           to={`/pionle/${i18n.language === "pl" ? "en" : "pl"}`}
           className="absolute top-1/2 right-0 translate-x-1/1 -translate-y-1/2"
+          onClick={() => (document.activeElement as HTMLElement)?.blur()}
         >
           <IconFlag
             className="size-4 rounded-full shadow border-1 border-outline saturate-50"
