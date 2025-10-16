@@ -5,6 +5,7 @@ import useOnTyping from "@/features/keyboard/hooks/useOnTyping";
 
 import BoardCell from "../BoardCell/BoardCell";
 import { typeInGame } from "../../stores/actions/typeInGame";
+import BoardCellMarker from "../BoardCellMarker/BoardCellMarker";
 
 const Board = () => {
   const mode = useGameStore(
@@ -17,6 +18,9 @@ const Board = () => {
   if (!size) {
     return <div className="text-center">Loading...</div>;
   }
+
+  const numberOfGridRows = size.rows + 2;
+  const numberOfGridColumns = size.columns + 2;
 
   return (
     <div className="text-center">
@@ -35,18 +39,39 @@ const Board = () => {
             }
           )}
           style={{
-            gridTemplateRows: `repeat(${size.rows}, minmax(0, auto))`,
-            gridTemplateColumns: `repeat(${size.columns}, minmax(0, auto))`,
+            gridTemplateRows: `repeat(${numberOfGridRows}, minmax(0, auto))`,
+            gridTemplateColumns: `repeat(${numberOfGridColumns}, minmax(0, auto))`,
           }}
         >
-          {createArray(size.rows).map((_, rowIndex) =>
-            createArray(size.columns).map((_, columnIndex) => (
-              <BoardCell
-                key={`${columnIndex}-${rowIndex}`}
-                row={rowIndex}
-                column={columnIndex}
-              />
-            ))
+          {createArray(numberOfGridRows).map((_, rowIndexRaw) =>
+            createArray(numberOfGridColumns).map((_, columnIndexRaw) => {
+              const rowIndex = rowIndexRaw - 1;
+              const columnIndex = columnIndexRaw - 1;
+
+              const isMarker =
+                [0, numberOfGridRows - 1].includes(rowIndexRaw) ||
+                [0, numberOfGridColumns - 1].includes(columnIndexRaw);
+
+              if (isMarker) {
+                return (
+                  <BoardCellMarker
+                    key={`${columnIndex}-${rowIndex}`}
+                    row={rowIndex}
+                    column={columnIndex}
+                    numberOfGridRows={numberOfGridRows}
+                    numberOfGridColumns={numberOfGridColumns}
+                  />
+                );
+              }
+
+              return (
+                <BoardCell
+                  key={`${columnIndex}-${rowIndex}`}
+                  row={rowIndex}
+                  column={columnIndex}
+                />
+              );
+            })
           )}
         </div>
       </div>

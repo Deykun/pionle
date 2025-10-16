@@ -121,7 +121,7 @@ export const BoardCell = ({ row, column }: Props) => {
               "board-cell",
               {
                 "text-correct-with-position tracking-tight": type === "guessed",
-                "text-correct tracking-tight": type === "regular",
+                "text-correct-on-background tracking-tight": type === "regular",
                 "text-wrong-contrast": ["position", "wrong"].includes(type),
               }
             )}

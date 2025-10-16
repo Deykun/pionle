@@ -18,25 +18,28 @@ button {
 
 @theme {
   --color-text: rgba(252, 252, 252, 1);
+  --color-text-soft: #656363;
   --color-background: #2f2f2f;
   --color-green: #4fb061;
   --color-green: #b1d09d;
   --color-outline: #4f4e4e;
 
-  --color-correct: #5e744f;
-  --color-correct-contrast: #b1d09d;
+  --color-correct: #3d582a;
+  --color-correct-contrast: #9ae26b;
   --color-correct-soft: #5e744f;
+  --color-correct-on-background: #b1d09d;
 
-  --color-correct-with-position: #170907;
+  --color-correct-with-position: white;
 
   --color-position-contrast: #f07c00;
 
-  --color-wrong: #5c5e62;
-  --color-wrong-contrast: #8d95a3;
+  --color-wrong: #424345;
+  --color-wrong-contrast: #757a84;
 }
 
 html[data-theme="light"] {
   --color-text: #222;
+  --color-text-soft: #898989;
   --color-background: rgba(252, 252, 252, 1);
   --color-green: #4fb061;
   --color-green: #b1d09d;
@@ -45,6 +48,7 @@ html[data-theme="light"] {
   --color-correct: #b1d09d;
   --color-correct-contrast: #5e744f;
   --color-correct-soft: #e1e8c0;
+  --color-correct-on-background: #cacaca;
 
   --color-correct-with-position: #170907;
 
