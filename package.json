@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 3001",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && tsx scripts/site/post-build.ts",
     "lint": "eslint .",
     "preview": "vite preview",
     "about ? build-dictionary": "ex. pnpm build-dictionary pl | builds polish dictionary in public folder",
