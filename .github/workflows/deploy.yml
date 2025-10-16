@@ -15,11 +15,11 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v3
 
-      - name: Install dependencies
-        uses: bahmutov/npm-install@v1
+      - uses: pnpm/action-setup@v4
+        name: Install pnpm
 
       - name: Build project
-        run: npm run build
+        run: pnpm run build
 
       - name: Zip artifact
         uses: montudor/action-zip@v1
