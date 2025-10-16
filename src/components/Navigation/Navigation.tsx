@@ -1,13 +1,14 @@
 // import { useTranslation } from "react-i18next";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation } from "wouter";
+// import { Link, useLocation } from "wouter";
+import { Link } from "wouter";
 
 import IconFlag from "@/components/Icons/IconFlag";
 import IconSettings from "../Icons/IconSettings";
 import IconInfo from "../Icons/IconInfo";
 
 const Navigation = () => {
-  const [path] = useLocation();
+  // const [path] = useLocation();
   const { i18n, t } = useTranslation();
 
   return (
