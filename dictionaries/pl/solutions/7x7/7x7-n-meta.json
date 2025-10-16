@@ -1,0 +1,57 @@
+{
+  "size": {
+    "rows": 7,
+    "columns": 7
+  },
+  "words": {
+    "passed": 266792,
+    "usedForRows": 15000,
+    "usedForColumns": 25000
+  },
+  "boardStartingWith": "n",
+  "boards": {
+    "all": 2,
+    "allWordsUnique": 0,
+    "allWordsMirrored": 2,
+    "someWordsDuplicated": 0
+  },
+  "durationInSeconds": 16992,
+  "timePerRow": [
+    {
+      "row": 2,
+      "durationInSeconds": 4,
+      "boards": 45181,
+      "combinations": 677715000
+    },
+    {
+      "row": 3,
+      "durationInSeconds": 799,
+      "boards": 823765,
+      "combinations": 12356475000
+    },
+    {
+      "row": 4,
+      "durationInSeconds": 16036,
+      "boards": 8364,
+      "combinations": 125460000
+    },
+    {
+      "row": 5,
+      "durationInSeconds": 152,
+      "boards": 12,
+      "combinations": 180000
+    },
+    {
+      "row": 6,
+      "durationInSeconds": 0,
+      "boards": 4,
+      "combinations": 60000
+    },
+    {
+      "row": 7,
+      "durationInSeconds": 0,
+      "boards": 2,
+      "combinations": 30000
+    }
+  ]
+}
